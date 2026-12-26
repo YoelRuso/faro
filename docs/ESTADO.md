@@ -4,11 +4,11 @@
 
 ## Dónde estamos
 
-Repositorio y reglas de trabajo creados. Todavía no hay código.
+Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y la comparación posterior con LangGraph ([decisión 0002](decisiones/0002-python-harness-a-mano-y-langgraph.md)). Modelo elegido: Claude Haiku 5.5 ([decisión 0003](decisiones/0003-modelo-claude-haiku-5-5.md)). Todavía no hay código.
 
 ## Siguiente paso
 
-Decidir la base técnica (primera tabla) y después empezar el ciclo del componente 1.
+Componente 1, paso «Entender»: qué debe tener el sistema de prueba y qué fallos provocar. El resto de decisiones pendientes se toma cuando haga falta.
 
 ## Decisiones pendientes
 
@@ -16,9 +16,8 @@ Son propuestas de Claude. Ninguna está aprobada.
 
 | Decisión | Propuesta |
 |---|---|
-| Lenguaje | TypeScript en un monorepo con pnpm |
-| Framework de agentes | Ninguno: harness a mano con el SDK del modelo y el SDK oficial de MCP |
-| Proveedor y modelo | Por decidir |
+| Modelo de referencia | Opus 5.6 en muy pocas ejecuciones, al final y si queda saldo |
+| Web | TypeScript y React, con pnpm |
 | Base de datos vectorial | PostgreSQL con pgvector |
 | Nube | AWS con Terraform |
 | Demo pública | Sesiones grabadas; agente en vivo con acceso y presupuesto limitados |
@@ -31,7 +30,7 @@ El orden, las fases y el alcance también son una propuesta.
 
 | # | Componente | Fase | Escribe | Estado |
 |---|---|---|---|---|
-| 1 | Sistema de prueba al que provocarle fallos | 1 | Claude | pendiente |
+| 1 | Sistema de prueba al que provocarle fallos | 1 | Claude | en diseño |
 | 2 | Servidor MCP de solo lectura (logs, métricas, despliegues) | 1 | por decidir | pendiente |
 | 3 | Bucle del agente y límites de pasos y coste | 1 | Joel | pendiente |
 | 4 | Gestión del contexto | 1 | por decidir | pendiente |
@@ -40,7 +39,8 @@ El orden, las fases y el alcance también son una propuesta.
 | 7 | RAG: ingesta de runbooks | 2 | por decidir | pendiente |
 | 8 | RAG: búsqueda y citas | 2 | Joel | pendiente |
 | 9 | Evals ampliadas (unos 10 escenarios) y comparativas | 2 | Joel | pendiente |
-| 10 | Permisos y aprobación humana del rollback | 3 | Joel | pendiente |
-| 11 | Defensa ante prompt injection | 3 | Joel | pendiente |
-| 12 | Web de incidencias, trazas y aprobaciones | 4 | Claude | pendiente |
-| 13 | Infraestructura en AWS y CI/CD | 4 | Claude | pendiente |
+| 10 | Versión en LangGraph y comparación con el harness propio | 2 | por decidir | pendiente |
+| 11 | Permisos y aprobación humana del rollback | 3 | Joel | pendiente |
+| 12 | Defensa ante prompt injection | 3 | Joel | pendiente |
+| 13 | Web de incidencias, trazas y aprobaciones | 4 | Claude | pendiente |
+| 14 | Infraestructura en AWS y CI/CD | 4 | Claude | pendiente |

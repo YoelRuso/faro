@@ -37,6 +37,7 @@ El repositorio es la única fuente de verdad: la memoria local de Claude y el CL
 ## Convenciones
 
 - Habla con Joel en español.
+- El agente se escribe en Python. Joel lo ha dado en la carrera y sabe usarlo, pero se le escapan cosas: explica lo menos básico (tipos avanzados, `async`, `pytest`, empaquetado) cuando aparezca, sin repasar lo elemental.
 - En Node, siempre pnpm (`pnpm add`, `pnpm dlx`), nunca npm ni yarn.
 - Nunca subas secretos: van en `.env`, y `.env.example` documenta las variables sin valores.
 - El portátil tiene 8 GB de RAM: el entorno local debe ser ligero.
