@@ -8,6 +8,7 @@ from anthropic.types import Message, TextBlock, ToolUseBlock, Usage
 
 from harness import config
 from harness.loop import ask_model, investigate, run_tools
+from harness.trace import Trace
 
 
 class FakeModel:
@@ -90,7 +91,7 @@ def answer(*blocks, stop_reason="tool_use", tokens=(1000, 100)) -> Message:
 def test_run_tools_runs_the_tool_and_returns_its_result():
     toolbox = FakeToolbox()
     response = answer(tool_use("id_1", "get_metrics", service="inventory"))
-    results = asyncio.run(run_tools(toolbox, response))
+    results = asyncio.run(run_tools(toolbox, response, Trace()))
     assert toolbox.calls == [("get_metrics", {"service": "inventory"})]
     assert results == [
         {
@@ -104,19 +105,19 @@ def test_run_tools_runs_the_tool_and_returns_its_result():
 
 def test_run_tools_ignores_the_text():
     response = answer(text("Let me check"), tool_use("id_1", "list_deployments"))
-    results = asyncio.run(run_tools(FakeToolbox(), response))
+    results = asyncio.run(run_tools(FakeToolbox(), response, Trace()))
     assert len(results) == 1
 
 
 def test_run_tools_answers_every_tool_with_its_own_id():
     response = answer(tool_use("id_1", "get_metrics"), tool_use("id_2", "search_logs"))
-    results = asyncio.run(run_tools(FakeToolbox(), response))
+    results = asyncio.run(run_tools(FakeToolbox(), response, Trace()))
     assert [result["tool_use_id"] for result in results] == ["id_1", "id_2"]
 
 
 def test_run_tools_tells_the_model_when_a_tool_fails():
     response = answer(tool_use("id_1", "broken_tool"))
-    results = asyncio.run(run_tools(FakeToolbox(), response))
+    results = asyncio.run(run_tools(FakeToolbox(), response, Trace()))
     assert results[0]["is_error"] is True
     assert results[0]["content"] == "The tool failed"
 
@@ -132,14 +133,14 @@ FINAL_ANSWER = answer(text(json.dumps(REPORT)), stop_reason="end_turn")
 
 def test_investigate_returns_the_report():
     model = FakeModel(FINAL_ANSWER)
-    outcome = asyncio.run(investigate(model, FakeToolbox(), "checkout is failing"))
+    outcome = asyncio.run(investigate(model, FakeToolbox(), "checkout is failing", Trace()))
     assert outcome.status == "completed"
     assert outcome.report == REPORT
 
 
 def test_investigate_starts_with_the_alert_and_the_tools():
     model = FakeModel(FINAL_ANSWER)
-    asyncio.run(investigate(model, FakeToolbox(), "checkout is failing"))
+    asyncio.run(investigate(model, FakeToolbox(), "checkout is failing", Trace()))
     first_request = model.requests[0]
     assert first_request["tools"] == TOOLS
     assert first_request["messages"] == [
@@ -153,7 +154,7 @@ def test_investigate_repeats_and_sends_the_whole_history():
     model = FakeModel(first, second, FINAL_ANSWER)
     toolbox = FakeToolbox()
 
-    outcome = asyncio.run(investigate(model, toolbox, "checkout is failing"))
+    outcome = asyncio.run(investigate(model, toolbox, "checkout is failing", Trace()))
 
     assert outcome.report == REPORT
     assert [name for name, _ in toolbox.calls] == ["get_metrics", "search_logs"]
@@ -172,14 +173,14 @@ def test_investigate_repeats_and_sends_the_whole_history():
 def test_investigate_counts_steps_and_cost():
     # Each fake answer costs 0.00015 dollars.
     model = FakeModel(answer(tool_use("id_1", "get_metrics")), FINAL_ANSWER)
-    outcome = asyncio.run(investigate(model, FakeToolbox(), "checkout is failing"))
+    outcome = asyncio.run(investigate(model, FakeToolbox(), "checkout is failing", Trace()))
     assert outcome.steps == 2
     assert outcome.cost_dollars == pytest.approx(0.0003)
 
 
 def test_investigate_stops_at_the_step_limit():
     model = FakeModel(*[answer(tool_use("id_1", "get_metrics"))] * 100)
-    outcome = asyncio.run(investigate(model, FakeToolbox(), "checkout is failing"))
+    outcome = asyncio.run(investigate(model, FakeToolbox(), "checkout is failing", Trace()))
     assert outcome.status == "incomplete"
     assert outcome.report is None
     assert outcome.steps == config.MAX_STEPS
@@ -191,7 +192,7 @@ def test_investigate_stops_at_the_cost_limit():
     expensive = answer(tool_use("id_1", "get_metrics"), tokens=(80_000, 10_000))
     toolbox = FakeToolbox()
     outcome = asyncio.run(
-        investigate(FakeModel(*[expensive] * 100), toolbox, "checkout is failing")
+        investigate(FakeModel(*[expensive] * 100), toolbox, "checkout is failing", Trace())
     )
     assert outcome.status == "incomplete"
     assert outcome.steps == 4
@@ -202,7 +203,7 @@ def test_investigate_stops_at_the_cost_limit():
 def test_investigate_is_incomplete_if_the_answer_is_cut_off():
     cut_off = answer(text('{"culprit": "inv'), stop_reason="max_tokens")
     outcome = asyncio.run(
-        investigate(FakeModel(cut_off), FakeToolbox(), "checkout is failing")
+        investigate(FakeModel(cut_off), FakeToolbox(), "checkout is failing", Trace())
     )
     assert outcome.status == "incomplete"
     assert "max_tokens" in outcome.reason

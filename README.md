@@ -57,7 +57,10 @@ Gasta saldo de la API de Claude, con un límite de 0,05 $ por investigación.
 ```sh
 ant auth login   # o define ANTHROPIC_API_KEY. CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 .venv/bin/python -m harness incident-01
+.venv/bin/python -m harness.show_trace     # ver paso a paso la última investigación
 ```
+
+Cada investigación guarda su traza completa en `traces/`, fuera de Git.
 
 ## Continuar en otro equipo
 

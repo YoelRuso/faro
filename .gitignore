@@ -27,3 +27,6 @@ CLAUDE.local.md
 __pycache__/
 .venv/
 *.egg-info/
+
+# Trazas del agente
+traces/
