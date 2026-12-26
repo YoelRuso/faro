@@ -12,7 +12,7 @@
   "incident-02-5": {
     "culprit": true,
     "cause": false,
-    "action": true
+    "action": false
   },
   "incident-02-4": {
     "culprit": true,
@@ -26,6 +26,26 @@
   },
   "incident-03-1": {
     "culprit": true,
+    "cause": false,
+    "action": true
+  },
+  "incident-02-1": {
+    "culprit": true,
+    "cause": false,
+    "action": true
+  },
+  "incident-02-2": {
+    "culprit": true,
+    "cause": true,
+    "action": true
+  },
+  "incident-02-3": {
+    "culprit": true,
+    "cause": true,
+    "action": true
+  },
+  "incident-03-5": {
+    "culprit": false,
     "cause": false,
     "action": true
   }

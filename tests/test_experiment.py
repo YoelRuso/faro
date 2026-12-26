@@ -26,10 +26,19 @@ def test_runs_every_incident_five_times_and_only_repeats_the_unfinished(tmp_path
 def test_grades_two_reports_per_incident_and_remembers_them(tmp_path, monkeypatch):
     asyncio.run(run_experiment(tmp_path, FakeModel(*[FINAL_ANSWER] * 15)))
     monkeypatch.setattr("builtins.input", lambda question: "y")
-    grade_by_hand.main(tmp_path)
+    grade_by_hand.main(tmp_path, [])
     grades = json.loads((tmp_path / "hand_grades.json").read_text())
     assert len(grades) == 6
     assert grades.popitem()[1] == {"culprit": True, "cause": True, "action": True}
 
     monkeypatch.setattr("builtins.input", lambda question: 1 / 0)  # must not ask again
-    grade_by_hand.main(tmp_path)
+    grade_by_hand.main(tmp_path, [])
+
+
+def test_grades_only_the_reports_it_is_asked_for(tmp_path, monkeypatch):
+    end = {"event": "end", "report": {"culprit": "inventory"}}
+    (tmp_path / "incident-01-3.jsonl").write_text(json.dumps(end) + "\n")
+    monkeypatch.setattr("builtins.input", lambda question: "n")
+    grade_by_hand.main(tmp_path, ["incident-01-3"])
+    grades = json.loads((tmp_path / "hand_grades.json").read_text())
+    assert list(grades) == ["incident-01-3"]

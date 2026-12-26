@@ -12,7 +12,7 @@ Componente 6, evals ([decisión 0012](decisiones/0012-evals.md)). El experimento
 
 1. Joel corrige 6 informes a mano: **hecho** (`experiments/baseline/hand_grades.json`, con tres notas revisadas después de comentarlas con Claude, antes de ejecutar el juez).
 2. Instrucciones del juez: empezadas por Joel y completadas por Claude con su criterio, **aprobadas**.
-3. Función que puntúa un informe, con dos jueces ([decisión 0013](decisiones/0013-dos-jueces.md)): Haiku (Joel) y Jev (Claude).
+3. Dos jueces ([decisión 0013](decisiones/0013-dos-jueces.md)): **hecho**. Se elige Jev. Antes de calcular resultados: arreglar el fallo B del laboratorio, volver a grabar `incident-02`, repetir sus 5 investigaciones y que Joel corrija 2.
 4. Cálculo de resultados (Joel) y tabla final (Claude).
 5. Comparar las notas de los dos jueces con las de Joel y elegir uno.
 

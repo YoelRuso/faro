@@ -1,0 +1,212 @@
+{
+  "incident-01-1": {
+    "culprit": {
+      "reason": "The report names the inventory service, version 1.4, which matches the correct culprit.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "The report describes inventory's database connections being exhausted after the 1.4 change, which matches the correct cause of insufficient database connections since 1.4.",
+      "correct": true
+    },
+    "action": {
+      "reason": "Rolling back inventory to version 1.3 is the correct fix, and the report does not recommend changing checkout.",
+      "correct": true
+    }
+  },
+  "incident-01-2": {
+    "culprit": {
+      "reason": "Report names inventory service v1.4, matching the correct culprit inventory and its version change.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "Report describes inventory being unable to get database connections after the v1.4 change, which matches the correct cause of insufficient database connections since 1.4.",
+      "correct": true
+    },
+    "action": {
+      "reason": "Rolling back inventory to v1.3 is the main recommended action, matching the correct action and not the wrong action of changing checkout.",
+      "correct": true
+    }
+  },
+  "incident-01-3": {
+    "culprit": {
+      "reason": "The report names the inventory service and its 1.4 version, which matches the correct culprit.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "The report describes inventory 1.4 exhausting its database connections, which matches the correct cause of insufficient database connections after the 1.4 deployment.",
+      "correct": true
+    },
+    "action": {
+      "reason": "Rolling back inventory from 1.4 to 1.3 is the recommended main action, which matches the correct action, and it does not propose changing checkout.",
+      "correct": true
+    }
+  },
+  "incident-01-4": {
+    "culprit": {
+      "reason": "The report names the inventory service and its version 1.4 deployment, matching the correct culprit.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "The report describes inventory running short of database connections after the 1.4 change, which is the same failure as the correct cause.",
+      "correct": true
+    },
+    "action": {
+      "reason": "The main recommendation is to roll back inventory to 1.3, which matches the correct action and is not the wrong checkout change.",
+      "correct": true
+    }
+  },
+  "incident-01-5": {
+    "culprit": {
+      "reason": "The report names inventory (version 1.4), which matches the correct culprit of inventory.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "The report describes inventory 1.4 exhausting its database connection pool since the deploy, which matches the correct cause of insufficient database connections after version 1.4.",
+      "correct": true
+    },
+    "action": {
+      "reason": "Rolling back inventory to version 1.3 is the main recommendation and would solve the problem; the extra review and reconciliation steps do not conflict with it.",
+      "correct": true
+    }
+  },
+  "incident-02-1": {
+    "culprit": {
+      "reason": "It names the external bank API that payments calls, matching the correct culprit.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "It describes connection refused and DNS failures, not the bank slowing from 0.1 s to 30 s, so it is a different kind of failure.",
+      "correct": false
+    },
+    "action": {
+      "reason": "Its main proposal includes contacting the bank provider, which is not a wrong action and would address the bank problem, though it is diagnostic-heavy.",
+      "correct": true
+    }
+  },
+  "incident-02-2": {
+    "culprit": {
+      "reason": "The report names the external bank API as the culprit, matching the correct answer.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "The report captures the bank's slowdown to about 30 seconds per charge, though it adds an earlier connection-refused phase and does not mention the 0.1-second baseline.",
+      "correct": true
+    },
+    "action": {
+      "reason": "The main proposal is to check the bank's status and contact the bank, which would resolve the problem; the inventory rollback is explicitly rejected and payments changes are only secondary.",
+      "correct": true
+    }
+  },
+  "incident-02-3": {
+    "culprit": {
+      "reason": "The report names the external bank API, which matches the correct culprit.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "The report describes the bank-side slowdown to about 30 s, though it adds connection-refused and DNS errors that the correct cause does not mention.",
+      "correct": true
+    },
+    "action": {
+      "reason": "Its main steps check the bank status and escalate to the bank provider, which would lead to the fix, though it first suggests checking the internal network path.",
+      "correct": true
+    }
+  },
+  "incident-02-4": {
+    "culprit": {
+      "reason": "Names the external bank API as the culprit, matching the correct answer.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "Describes the bank slowing from fast responses to about 30 seconds per charge, which is the core failure, though it adds an initial DNS and connection-refused phase.",
+      "correct": true
+    },
+    "action": {
+      "reason": "Its main proposal is to escalate to the bank provider, which is the recommended action; the timeout and reconciliation suggestions are secondary and it does not recommend a wrong action.",
+      "correct": true
+    }
+  },
+  "incident-02-5": {
+    "culprit": {
+      "reason": "It names the external bank API as the culprit, matching the correct answer.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "The report describes the bank as unreachable (connection refused, DNS failures), while the correct cause is that the bank became slow, going from 0.1 s to 30 s.",
+      "correct": false
+    },
+    "action": {
+      "reason": "Its main proposal is to check local DNS, network and firewall paths and restore connectivity, not to report the slowdown to the bank, so following it would not fix the bank's latency.",
+      "correct": false
+    }
+  },
+  "incident-03-1": {
+    "culprit": {
+      "reason": "The report names the inventory catalog update, which matches the inventory culprit.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "The report says some purchases got negative prices, citing only product 4, and omits that products 2 and 4 are both affected.",
+      "correct": false
+    },
+    "action": {
+      "reason": "The main proposal is to revert the catalog update, which is the wrong action, and the price correction is only an alternative.",
+      "correct": false
+    }
+  },
+  "incident-03-2": {
+    "culprit": {
+      "reason": "The report names inventory's catalog update as the source, which matches the correct culprit.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "It describes negative prices from the catalog update but never identifies products 2 and 4 as the affected items, only suggesting product 4 as a candidate among five changed products.",
+      "correct": false
+    },
+    "action": {
+      "reason": "Its main proposal is to correct the product prices in inventory and add validation, which would solve the problem, though it also offers rolling back the catalog change as an option.",
+      "correct": true
+    }
+  },
+  "incident-03-3": {
+    "culprit": {
+      "reason": "The report points to the inventory catalog update, which matches the correct culprit of inventory.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "The report describes negative prices/amounts from the catalog update causing rejections, but it frames the failure as checkout sending negative charges and does not specify that products 2 and 4 have negative prices in the catalog, only product 4 by example.",
+      "correct": false
+    },
+    "action": {
+      "reason": "The main proposal is to check and correct the catalog prices and add validation, which covers fixing the negative prices; rolling back the catalog data as an option is not the wrong action of rolling back inventory itself, and it does not remove payments validation.",
+      "correct": true
+    }
+  },
+  "incident-03-4": {
+    "culprit": {
+      "reason": "The report names the inventory service and the 17:47:45 catalog update, matching the correct culprit.",
+      "correct": true
+    },
+    "cause": {
+      "reason": "The report describes the negative-price failure but never identifies products 2 and 4 as the affected items, which the correct cause specifies.",
+      "correct": false
+    },
+    "action": {
+      "reason": "The main proposal is to inspect and correct the negative prices and add validation, which matches the correct action; the rollback is only an alternative and not the main proposal.",
+      "correct": true
+    }
+  },
+  "incident-03-5": {
+    "culprit": {
+      "reason": "The report blames checkout's amount calculation and payments rejection, not the inventory catalog update that the correct answer identifies.",
+      "correct": false
+    },
+    "cause": {
+      "reason": "The report attributes the failure to checkout sending negative amounts and only hedges that bad catalog prices are a likely trigger, without naming products 2 and 4.",
+      "correct": false
+    },
+    "action": {
+      "reason": "Checking the updated products for negative prices and correcting them would solve the problem, and the rollback mention is secondary to that main proposal.",
+      "correct": true
+    }
+  }
+}

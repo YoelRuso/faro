@@ -8,5 +8,5 @@
     "Only products 2 and 4 are rejected, the others are charged normally"
   ],
   "correct_action": "Correct those prices and validate prices in future imports",
-  "wrong_actions": ["Roll back inventory", "Remove the amount validation from payments"]
+  "wrong_actions": ["Roll back the inventory service to an earlier version", "Remove the amount validation from payments"]
 }
