@@ -4,18 +4,13 @@
 
 ## Dónde estamos
 
-Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y la comparación posterior con LangGraph ([decisión 0002](decisiones/0002-python-harness-a-mano-y-langgraph.md)). Modelo elegido: Claude Haiku 5.5 ([decisión 0003](decisiones/0003-modelo-claude-haiku-5-5.md)). Diseño del sistema de prueba aprobado ([decisión 0004](decisiones/0004-sistema-de-prueba.md)) y paso 1 aprobado: la tienda funciona en `shop/`.
+Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y la comparación posterior con LangGraph ([decisión 0002](decisiones/0002-python-harness-a-mano-y-langgraph.md)). Modelo elegido: Claude Haiku 5.5 ([decisión 0003](decisiones/0003-modelo-claude-haiku-5-5.md)). Componente 1 cerrado: la tienda de prueba, tres fallos, tres incidencias grabadas y sus respuestas.
 
 ## Siguiente paso
 
-Joel explica el componente 1 con sus palabras. Si no quedan huecos, se cierra y se escribe su nota en `docs/componentes/`. Después, componente 2: servidor MCP. Pasos del componente 1:
+Componente 2, servidor MCP ([decisión 0008](decisiones/0008-servidor-mcp.md)): construido y con todos los tests en verde. Joel lo explica con sus palabras y, si no quedan huecos, se cierra. Después, componente 3: bucle del agente.
 
-1. Servicios funcionando, sin fallos: **aprobado**.
-2. Logs, métricas y despliegues ([decisión 0005](decisiones/0005-datos-que-registra-la-tienda.md)): **aprobado**.
-3. Los tres fallos y el ruido ([decisión 0006](decisiones/0006-como-se-provocan-los-fallos.md)): **aprobado**.
-4. Grabación de incidencias ([decisión 0007](decisiones/0007-grabacion-de-incidencias.md)): **aprobado**.
-
-Para repasar al cerrar el componente: qué pasa cuando se agota el pool, la diferencia entre 502 y 504, qué métrica señala a la base de datos y cuál solo indica lentitud, cómo se calcula la capacidad (conexiones ÷ tiempo por petición; ¿bastarían 4 para 15 compras por segundo?) y por qué la hora de un despliegue no basta para culparlo.
+Para repasar al cerrar el componente: por qué `search_logs` cuenta todas las coincidencias antes de recortar a 20.
 
 El resto de decisiones pendientes se toma cuando haga falta.
 
@@ -39,8 +34,8 @@ El orden, las fases y el alcance también son una propuesta.
 
 | # | Componente | Fase | Escribe | Estado |
 |---|---|---|---|---|
-| 1 | Sistema de prueba al que provocarle fallos | 1 | Claude | por explicar |
-| 2 | Servidor MCP de solo lectura (logs, métricas, despliegues) | 1 | por decidir | pendiente |
+| 1 | Sistema de prueba al que provocarle fallos | 1 | Claude | [cerrado](componentes/01-tienda-de-prueba.md) |
+| 2 | Servidor MCP de solo lectura (logs, métricas, despliegues) | 1 | Joel (`search_logs`, corregido por Claude) y Claude | por explicar |
 | 3 | Bucle del agente y límites de pasos y coste | 1 | Joel | pendiente |
 | 4 | Gestión del contexto | 1 | por decidir | pendiente |
 | 5 | Trazas | 1 | por decidir | pendiente |

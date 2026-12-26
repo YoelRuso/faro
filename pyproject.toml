@@ -1,0 +1,19 @@
+[project]
+name = "faro"
+version = "0.1.0"
+description = "On-call agent that investigates cloud incidents"
+requires-python = ">=3.12"
+dependencies = ["mcp==2.4.1"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ops_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

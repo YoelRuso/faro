@@ -1,0 +1,96 @@
+"""The MCP server: publishes the tools the agent can use.
+
+    python -m ops_mcp.server incident-01
+
+Whoever starts the server chooses the incident. The agent cannot change it.
+"""
+
+import sys
+from datetime import datetime
+from typing import Any
+
+from mcp.server.mcpserver import MCPServer
+from mcp.types import ToolAnnotations
+
+from ops_mcp import search, summary
+from ops_mcp.incident import Incident, Level, Service, in_interval, load_incident
+
+READ_ONLY = ToolAnnotations(read_only_hint=True)
+
+
+def build_server(incident: Incident) -> MCPServer:
+    server = MCPServer("faro-ops")
+
+    # The model never sees this code. It only gets the name of each function,
+    # its docstring as the description, and its parameters with their types.
+
+    @server.tool(annotations=READ_ONLY)
+    def list_deployments() -> list[dict]:
+        """List every deployment, oldest first: time, service, version and message.
+
+        Use it to find out what changed before a failure. A deployment close to
+        the failure is only a suspect: confirm it with metrics or logs.
+        """
+        return sorted(incident.deployments, key=lambda event: event["time"])
+
+    @server.tool(annotations=READ_ONLY)
+    def get_metrics(
+        service: Service,
+        start: datetime | None = None,
+        end: datetime | None = None,
+    ) -> list[dict]:
+        """Get the metrics of one service, one row every 10 seconds.
+
+        Each row has the finished requests, how many failed with a 5xx error and
+        p95_ms, the time in milliseconds that 95% of the requests did not exceed.
+        inventory also has db_requests_waiting: requests waiting for a database
+        connection. Times are UTC in ISO format, like 2026-12-26T17:47:00.
+        """
+        return [
+            row
+            for row in incident.metrics
+            if row["service"] == service and in_interval(row, start, end)
+        ]
+
+    @server.tool(annotations=READ_ONLY)
+    def summarize_logs(
+        service: Service | None = None,
+        start: datetime | None = None,
+        end: datetime | None = None,
+    ) -> dict[str, Any]:
+        """Count the log messages, grouping the repeated ones, most common first.
+
+        Each group has its count and the time of its first and last appearance.
+        Use it before search_logs to get an overview without reading every line.
+        Times are UTC in ISO format, like 2026-12-26T17:47:00.
+        """
+        return summary.summarize_logs(incident.logs, service, start, end)
+
+    @server.tool(annotations=READ_ONLY)
+    def search_logs(
+        service: Service | None = None,
+        level: Level | None = None,
+        text: str | None = None,
+        request_id: str | None = None,
+        start: datetime | None = None,
+        end: datetime | None = None,
+    ) -> dict[str, Any]:
+        """Search the log lines that match every filter, in the order they were written.
+
+        It returns 20 lines at most and says how many matched. If there are
+        more, narrow the search with another filter or a shorter interval.
+        text is searched inside the message. Use request_id to follow one
+        purchase through all the services.
+        Times are UTC in ISO format, like 2026-12-26T17:47:00.
+        """
+        return search.search_logs(
+            incident.logs, service, level, text, request_id, start, end
+        )
+
+    return server
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    build_server(load_incident(sys.argv[1])).run()

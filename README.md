@@ -39,6 +39,17 @@ cd shop
 python3 record.py small-pool incident-04
 ```
 
+## Servidor MCP
+
+Requisitos: Python 3.12 o superior.
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest                                   # tests
+.venv/bin/python -m ops_mcp.server incident-01     # arrancar con una incidencia
+```
+
 ## Continuar en otro equipo
 
 Requisitos: Git y acceso al repositorio. Para trabajar con Claude Code, ábrelo en la raíz: `CLAUDE.md` carga las reglas y el estado del proyecto.
