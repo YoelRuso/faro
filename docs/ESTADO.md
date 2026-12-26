@@ -4,18 +4,15 @@
 
 ## Dónde estamos
 
-Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y la comparación posterior con LangGraph ([decisión 0002](decisiones/0002-python-harness-a-mano-y-langgraph.md)). Modelo elegido: Claude Haiku 5.5 ([decisión 0003](decisiones/0003-modelo-claude-haiku-5-5.md)). Componente 1 cerrado: la tienda de prueba, tres fallos, tres incidencias grabadas y sus respuestas. Componente 2 cerrado: el servidor MCP.
+Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y la comparación posterior con LangGraph ([decisión 0002](decisiones/0002-python-harness-a-mano-y-langgraph.md)). Modelo elegido: Claude Haiku 5.5 ([decisión 0003](decisiones/0003-modelo-claude-haiku-5-5.md)). Componente 1 cerrado: la tienda de prueba, tres fallos, tres incidencias grabadas y sus respuestas. Componente 2 cerrado: el servidor MCP. Componente 3 cerrado: el bucle del agente, que ya ha investigado las tres incidencias con el modelo real.
 
 ## Siguiente paso
 
-Componente 3, bucle del agente ([decisión 0009](decisiones/0009-bucle-del-agente.md)). Joel escribe estos trozos, de 5 a 10 líneas cada uno:
+Componente 5, trazas, paso «Decidir»: qué se guarda y en qué formato. Después, componente 6: evals, con el criterio de la [decisión 0010](decisiones/0010-criterio-de-las-evals.md).
 
-1. Llamar al modelo una vez: **hecho** (`ask_model`, terminado por Claude).
-2. Ejecutar la herramienta que pida: **hecho** (`run_tools`, escrito por Joel).
-3. Guardar el resultado y repetir: **hecho** (`investigate`, escrito por Joel con correcciones de Claude).
-4. Parar al terminar o al llegar al límite: **hecho** (igual que el anterior).
+La gestión del contexto (4) se deja para cuando los datos digan que hace falta: las investigaciones actuales duran entre 3 y 5 vueltas.
 
-Falta la primera investigación real y que Joel explique el componente.
+Mejora pendiente del laboratorio: al reiniciar el banco en el fallo B quedan errores de conexión de un segundo, que son una pista que no buscábamos.
 
 Experimento para las evals: las instrucciones del agente empiezan cortas. Medir si mejora al añadir consejos como «lo que ocurre justo antes del fallo es sospechoso, no culpable».
 
@@ -43,9 +40,9 @@ El orden, las fases y el alcance también son una propuesta.
 |---|---|---|---|---|
 | 1 | Sistema de prueba al que provocarle fallos | 1 | Claude | [cerrado](componentes/01-tienda-de-prueba.md) |
 | 2 | Servidor MCP de solo lectura (logs, métricas, despliegues) | 1 | Joel (`search_logs`, corregido por Claude) y Claude | [cerrado](componentes/02-servidor-mcp.md) |
-| 3 | Bucle del agente y límites de pasos y coste | 1 | Joel | en construcción |
-| 4 | Gestión del contexto | 1 | por decidir | pendiente |
-| 5 | Trazas | 1 | por decidir | pendiente |
+| 3 | Bucle del agente y límites de pasos y coste | 1 | Joel, con correcciones de Claude | [cerrado](componentes/03-bucle-del-agente.md) |
+| 4 | Gestión del contexto | 1 | por decidir | aplazado |
+| 5 | Trazas | 1 | por decidir | en diseño |
 | 6 | Evals con los 3 primeros fallos | 1 | Joel | pendiente |
 | 7 | RAG: ingesta de runbooks | 2 | por decidir | pendiente |
 | 8 | RAG: búsqueda y citas | 2 | Joel | pendiente |
