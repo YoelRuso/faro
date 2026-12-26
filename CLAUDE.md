@@ -1,6 +1,8 @@
 # Faro
 
-Agente de guardia (on-call) que investiga incidencias en un sistema en la nube: consulta logs, métricas y despliegues, busca en runbooks, señala la causa con evidencias y propone acciones que una persona aprueba.
+Agente de guardia (on-call) que investiga incidencias en una tienda de prueba: consulta logs, métricas y despliegues, señala la causa con evidencias y recomienda una acción. No ejecuta nada.
+
+La búsqueda en runbooks, la aprobación humana de acciones y el despliegue en la nube están previstos, pero no empezados.
 
 Es una pieza de portfolio de Joel, independiente de su TFG. Debe demostrar que sabe construir agentes para producción: harness, tools, MCP, RAG, guardarraíles, evals, observabilidad y despliegue.
 
@@ -43,4 +45,4 @@ El repositorio es la única fuente de verdad: la memoria local de Claude y el CL
 - En Node, siempre pnpm (`pnpm add`, `pnpm dlx`), nunca npm ni yarn.
 - Nunca subas secretos: van en `.env`, y `.env.example` documenta las variables sin valores.
 - Joel alterna entre un PC de sobremesa (16 GB de RAM) y un portátil (8 GB). Todo debe funcionar también en el portátil: el entorno local debe ser ligero.
-- El repositorio es privado, pero se hará público. Escribe todo como si ya lo fuera.
+- El repositorio es público, o está a punto de serlo: no escribas nada que no deba leer cualquiera.

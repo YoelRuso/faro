@@ -13,8 +13,9 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 **Joel decide parar aquí el desarrollo (2026-12-26).** Los componentes 7 a 14 no se han empezado. Queda presentarlo en el portfolio:
 
 1. Rehacer el README: **hecho**.
-2. Página estática que reproduzca `incident-03` con las trazas guardadas. Primero se aprueba el diseño.
-3. Repasar `CLAUDE.md` y este archivo, elegir licencia y hacer público el repositorio.
+2. Página estática que reproduzca `incident-03` con las trazas guardadas: **hecha** en el repositorio del portfolio, como caso de Faro. Falta publicarla.
+3. Repasar `CLAUDE.md` y elegir licencia: **hecho**, MIT.
+4. Hacer público el repositorio, antes de publicar el caso: sus enlaces apuntan aquí.
 
 Si se retoma: componente 7, RAG con los runbooks, paso «Entender». El examen actual ya no distingue mejoras, así que harán falta incidencias nuevas (componente 9).
 

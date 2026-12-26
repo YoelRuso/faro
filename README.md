@@ -120,3 +120,7 @@ Para grabar otra incidencia, que tarda unos 6 minutos: `python3 record.py small-
 ## Cómo se hizo
 
 Es un proyecto de aprendizaje de Joel Morera, desarrollado con Claude Code. Joel tomó las decisiones de diseño, definió las respuestas correctas y el criterio de las evals, y corrigió informes a mano. El código del núcleo lo empezó Joel y lo corrigió Claude; el resto lo escribió Claude. El reparto de cada componente está en [`docs/ESTADO.md`](docs/ESTADO.md).
+
+## Licencia
+
+[MIT](LICENSE)
