@@ -1,0 +1,24 @@
+# Dependencias y compilación
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Local
+.claude/settings.local.json
+CLAUDE.local.md
+.DS_Store
+*.log
