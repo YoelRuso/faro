@@ -10,7 +10,11 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 **Fase 1 terminada.** El agente acierta 15 de 15 investigaciones, frente a 10 de 15 al empezar. Se probó a cambiar las instrucciones, que no funcionó, y a añadir la herramienta `failure_rate_by`, que sí ([decisión 0014](decisiones/0014-herramienta-de-tasa-de-fallos.md)).
 
-**Joel decide parar aquí el desarrollo (2026-12-26).** Los componentes 7 a 14 no se han empezado. Queda pendiente decidir cómo se presenta en el portfolio.
+**Joel decide parar aquí el desarrollo (2026-12-26).** Los componentes 7 a 14 no se han empezado. Queda presentarlo en el portfolio:
+
+1. Rehacer el README: **hecho**.
+2. Página estática que reproduzca `incident-03` con las trazas guardadas. Primero se aprueba el diseño.
+3. Repasar `CLAUDE.md` y este archivo, elegir licencia y hacer público el repositorio.
 
 Si se retoma: componente 7, RAG con los runbooks, paso «Entender». El examen actual ya no distingue mejoras, así que harán falta incidencias nuevas (componente 9).
 
