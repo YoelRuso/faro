@@ -11,7 +11,7 @@ Cada incidencia tiene unas 20.000 líneas de log. No caben bien en el contexto y
 
 ## Cómo funciona
 
-MCP es un protocolo que da herramientas a los agentes de IA. El servidor publica cuatro, todas de solo lectura: `list_deployments`, `get_metrics`, `summarize_logs` y `search_logs`.
+MCP es un protocolo que da herramientas a los agentes de IA. El servidor publica cinco, todas de solo lectura: `list_deployments`, `get_metrics`, `summarize_logs`, `search_logs` y `failure_rate_by`, añadida después de las primeras evals ([decisión 0014](../decisiones/0014-herramienta-de-tasa-de-fallos.md)).
 
 De cada herramienta, el modelo ve el nombre, la descripción y los parámetros con sus tipos. No ve el código.
 

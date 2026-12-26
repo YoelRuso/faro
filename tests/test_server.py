@@ -22,14 +22,20 @@ def call(server, tool: str, **arguments):
     return asyncio.run(run())
 
 
-def test_publishes_four_read_only_tools(server):
+def test_publishes_five_read_only_tools(server):
     async def run():
         async with Client(server) as client:
             return (await client.list_tools()).tools
 
     tools = asyncio.run(run())
     names = {tool.name for tool in tools}
-    assert names == {"list_deployments", "get_metrics", "summarize_logs", "search_logs"}
+    assert names == {
+        "list_deployments",
+        "get_metrics",
+        "summarize_logs",
+        "search_logs",
+        "failure_rate_by",
+    }
     assert all(tool.annotations.read_only_hint for tool in tools)
 
 
@@ -57,3 +63,9 @@ def test_summarize_logs_groups_repeated_messages(server):
 
 def test_rejects_an_unknown_service(server):
     assert call(server, "get_metrics", service="answers").is_error
+
+
+def test_failure_rate_by_explains_an_unknown_field(server):
+    result = call(server, "failure_rate_by", field="color")
+    assert result.is_error
+    assert "quantity" in result.content[0].text

@@ -10,9 +10,10 @@ from datetime import datetime
 from typing import Any
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from ops_mcp import search, summary
+from ops_mcp import failures, search, summary
 from ops_mcp.incident import Incident, Level, Service, in_interval, load_incident
 
 READ_ONLY = ToolAnnotations(read_only_hint=True)
@@ -85,6 +86,26 @@ def build_server(incident: Incident) -> MCPServer:
         return search.search_logs(
             incident.logs, service, level, text, request_id, start, end
         )
+
+    @server.tool(annotations=READ_ONLY)
+    def failure_rate_by(
+        field: str,
+        start: datetime | None = None,
+        end: datetime | None = None,
+    ) -> dict[str, Any]:
+        """Count all the purchases and the failed ones for each value of a log field.
+
+        Use it to find out what the failed purchases have in common, or whether
+        they all fail the same. field is the name of an extra field seen in the
+        log lines of any service. Failed means a 5xx error. It returns 20 values
+        at most, highest failure rate first.
+        Times are UTC in ISO format, like 2026-12-26T17:47:00.
+        """
+        try:
+            return failures.failure_rate_by(incident.logs, field, start, end)
+        except ValueError as error:
+            # MCP hides the other exceptions. This one helps the agent to retry.
+            raise ToolError(str(error)) from error
 
     return server
 
