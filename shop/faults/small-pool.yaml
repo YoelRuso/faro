@@ -1,0 +1,7 @@
+# Fault A: a new inventory version with too few database connections.
+services:
+  inventory:
+    environment:
+      VERSION: "1.4"
+      DEPLOY_MESSAGE: "Tune database settings"
+      DB_MAX_CONNECTIONS: "2"

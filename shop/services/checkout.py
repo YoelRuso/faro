@@ -6,12 +6,16 @@ import httpx
 import telemetry
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+from threads import many_threads
 
 INVENTORY_URL = os.environ["INVENTORY_URL"]
 PAYMENTS_URL = os.environ["PAYMENTS_URL"]
 TIMEOUT = 5  # seconds to wait for each service before giving up
 
-app = FastAPI(title="checkout")
+# A shared client reuses connections instead of opening one per request.
+http = httpx.Client(timeout=TIMEOUT, limits=httpx.Limits(max_connections=None))
+
+app = FastAPI(title="checkout", lifespan=many_threads)
 telemetry.setup(app)
 
 
@@ -31,7 +35,7 @@ def call(service: str, url: str, payload: dict) -> httpx.Response:
     # The id travels in a header so the other service logs the same one.
     headers = {"X-Request-ID": telemetry.request_id.get()}
     try:
-        response = httpx.post(url, json=payload, headers=headers, timeout=TIMEOUT)
+        response = http.post(url, json=payload, headers=headers)
     except httpx.TimeoutException as error:
         raise failure(504, f"{service} did not respond within {TIMEOUT} s") from error
     except httpx.HTTPError as error:

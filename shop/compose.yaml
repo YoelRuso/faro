@@ -59,14 +59,14 @@ services:
       DEPLOY_MESSAGE: "Limit units per purchase"
     volumes: [telemetry:/data]
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${CHECKOUT_PORT:-8000}:8000"
 
   client:
     <<: *service
     command: python client.py
     environment:
       CHECKOUT_URL: http://checkout:8000
-      PAUSE_SECONDS: "0.5"
+      PURCHASES_PER_SECOND: "15"
     depends_on: [checkout, inventory, payments, bank]
 
 volumes:

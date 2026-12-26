@@ -1,12 +1,16 @@
 """Inventory: knows which products exist and reserves units."""
 
 import os
+import time
 from contextlib import asynccontextmanager
 
 import telemetry
 from fastapi import FastAPI, HTTPException
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, Field
+from threads import many_threads
+
+RESERVATION_SECONDS = 0.2  # simulates the work of a real reservation
 
 # A pool is a set of open connections shared by all requests.
 # When every connection is busy, the next request waits for a free one.
@@ -22,7 +26,8 @@ pool = ConnectionPool(
 async def lifespan(app: FastAPI):
     """Open the pool when the service starts and close it on shutdown."""
     pool.open(wait=True)
-    yield
+    async with many_threads(app):
+        yield
     pool.close()
 
 
@@ -44,6 +49,10 @@ class Reservation(BaseModel):
 @app.post("/reservations")
 def reserve(reservation: Reservation):
     with pool.connection() as connection:
+        # Wait before the UPDATE: it locks the product until the end, and
+        # waiting afterwards would block other purchases of the same product.
+        time.sleep(RESERVATION_SECONDS)
+
         # Checking and subtracting in a single statement prevents two
         # simultaneous purchases from both taking the last unit.
         row = connection.execute(

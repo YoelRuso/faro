@@ -1,0 +1,5 @@
+# Fault B: the external bank becomes very slow.
+services:
+  bank:
+    environment:
+      LATENCY_SECONDS: "30"

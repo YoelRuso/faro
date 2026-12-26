@@ -1,0 +1,6 @@
+# False clue for fault B: a new inventory version that changes nothing.
+services:
+  inventory:
+    environment:
+      VERSION: "1.4"
+      DEPLOY_MESSAGE: "Improve log messages"

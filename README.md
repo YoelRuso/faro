@@ -17,6 +17,15 @@ docker compose down              # apagar; los registros se conservan
 docker compose down -v           # apagar y borrar también los registros
 ```
 
+Con la tienda en marcha, `lab.py` la rompe a propósito:
+
+```sh
+python3 lab.py small-pool    # fallo A: inventory se queda sin conexiones
+python3 lab.py slow-bank     # fallo B: el banco va lento, con una pista falsa
+python3 lab.py bad-catalog   # fallo C: precios negativos
+python3 lab.py repair        # volver a la normalidad
+```
+
 La tienda escribe tres archivos en `/data`: `logs.jsonl`, `metrics.jsonl` y `deployments.jsonl`.
 
 ## Continuar en otro equipo

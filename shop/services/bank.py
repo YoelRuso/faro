@@ -1,7 +1,7 @@
-"""Simulated bank: accepts any debit after a short delay."""
+"""Simulated bank: accepts any debit after a delay."""
 
+import asyncio
 import os
-import time
 
 from fastapi import FastAPI
 
@@ -11,6 +11,7 @@ app = FastAPI(title="bank")
 
 
 @app.post("/debits")
-def debit():
-    time.sleep(LATENCY_SECONDS)
+async def debit():
+    # Waiting with `await` does not use a thread, so any number can wait at once.
+    await asyncio.sleep(LATENCY_SECONDS)
     return {"status": "accepted"}

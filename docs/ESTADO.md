@@ -8,14 +8,14 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 ## Siguiente paso
 
-Componente 1, paso 3: decidir cómo se provocan los tres fallos y el ruido. Pasos:
+Componente 1, paso 4: decidir cómo se graban las incidencias. Pasos:
 
 1. Servicios funcionando, sin fallos: **aprobado**.
 2. Logs, métricas y despliegues ([decisión 0005](decisiones/0005-datos-que-registra-la-tienda.md)): **aprobado**.
-3. Los tres fallos y el ruido.
+3. Los tres fallos y el ruido ([decisión 0006](decisiones/0006-como-se-provocan-los-fallos.md)): **aprobado**.
 4. Grabación de incidencias.
 
-Para repasar al cerrar el componente: qué pasa cuando se agota el pool, la diferencia entre 502 y 504, y qué métrica señala a la base de datos y cuál solo indica lentitud.
+Para repasar al cerrar el componente: qué pasa cuando se agota el pool, la diferencia entre 502 y 504, qué métrica señala a la base de datos y cuál solo indica lentitud, cómo se calcula la capacidad (conexiones ÷ tiempo por petición; ¿bastarían 4 para 15 compras por segundo?) y por qué la hora de un despliegue no basta para culparlo.
 
 El resto de decisiones pendientes se toma cuando haga falta.
 

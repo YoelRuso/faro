@@ -7,11 +7,14 @@ import httpx
 import telemetry
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from threads import many_threads
 
 BANK_URL = os.environ["BANK_URL"]
 BANK_TIMEOUT = 60  # seconds
 
-app = FastAPI(title="payments")
+http = httpx.Client(timeout=BANK_TIMEOUT, limits=httpx.Limits(max_connections=None))
+
+app = FastAPI(title="payments", lifespan=many_threads)
 telemetry.setup(app)
 
 
@@ -27,9 +30,7 @@ def create_charge(charge: Charge):
 
     start = time.perf_counter()
     try:
-        response = httpx.post(
-            f"{BANK_URL}/debits", json=charge.model_dump(), timeout=BANK_TIMEOUT
-        )
+        response = http.post(f"{BANK_URL}/debits", json=charge.model_dump())
         response.raise_for_status()
     except httpx.HTTPError as error:
         telemetry.log("ERROR", f"Bank request failed: {error!r}")
