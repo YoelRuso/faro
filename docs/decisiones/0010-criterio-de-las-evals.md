@@ -13,6 +13,9 @@ En la primera ejecución de `incident-03`, el agente acertó el origen y la acci
 - La investigación es correcta solo si acierta **las tres**.
 - La respuesta debe decir con claridad todo lo que se exige. Por eso la causa de `incident-03` menciona ahora los dos productos.
 
+- Cada parte se juzga por sí misma. La acción es correcta si seguirla resuelve toda la avería, aunque la causa esté incompleta.
+- La causa debe describir el mismo fallo: un banco lento no es un banco caído.
+
 Con esta regla, aquella ejecución de `incident-03` está mal por la causa.
 
 ## Alternativas descartadas

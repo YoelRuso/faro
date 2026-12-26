@@ -8,7 +8,13 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 ## Siguiente paso
 
-Componente 6, evals, paso «Decidir»: cuántas repeticiones, quién puntúa y cómo se comprueba. El criterio está en la [decisión 0010](decisiones/0010-criterio-de-las-evals.md).
+Componente 6, evals ([decisión 0012](decisiones/0012-evals.md)). El experimento `baseline` ya está ejecutado: 15 investigaciones en `experiments/baseline/`. Faltan:
+
+1. Joel corrige 6 informes a mano: **hecho** (`experiments/baseline/hand_grades.json`, con tres notas revisadas después de comentarlas con Claude, antes de ejecutar el juez).
+2. Instrucciones del juez: empezadas por Joel y completadas por Claude con su criterio, **aprobadas**.
+3. Función que puntúa un informe, con dos jueces ([decisión 0013](decisiones/0013-dos-jueces.md)): Haiku (Joel) y Jev (Claude).
+4. Cálculo de resultados (Joel) y tabla final (Claude).
+5. Comparar las notas de los dos jueces con las de Joel y elegir uno.
 
 Primer problema que medir: en `incident-03` el agente solo señala el producto 4 (2 de 2 ejecuciones). Posibles arreglos, sin tocar nada hasta tener evals: pedirle que compruebe más casos o darle una herramienta que cuente los fallos por producto.
 
@@ -45,7 +51,7 @@ El orden, las fases y el alcance también son una propuesta.
 | 3 | Bucle del agente y límites de pasos y coste | 1 | Joel, con correcciones de Claude | [cerrado](componentes/03-bucle-del-agente.md) |
 | 4 | Gestión del contexto | 1 | por decidir | aplazado |
 | 5 | Trazas | 1 | Claude | [cerrado](componentes/05-trazas.md) |
-| 6 | Evals con los 3 primeros fallos | 1 | Joel | en diseño |
+| 6 | Evals con los 3 primeros fallos | 1 | Joel | en construcción |
 | 7 | RAG: ingesta de runbooks | 2 | por decidir | pendiente |
 | 8 | RAG: búsqueda y citas | 2 | Joel | pendiente |
 | 9 | Evals ampliadas (unos 10 escenarios) y comparativas | 2 | Joel | pendiente |

@@ -62,6 +62,13 @@ ant auth login   # o define ANTHROPIC_API_KEY. CLI: https://platform.claude.com/
 
 Cada investigación guarda su traza completa en `traces/`, fuera de Git.
 
+## Evals
+
+```sh
+.venv/bin/python -m evals.experiment baseline      # 15 investigaciones, unos 0,06 $
+.venv/bin/python -m evals.grade_by_hand baseline   # corregir 6 informes a mano
+```
+
 ## Continuar en otro equipo
 
 Requisitos: Git y acceso al repositorio. Para trabajar con Claude Code, ábrelo en la raíz: `CLAUDE.md` carga las reglas y el estado del proyecto.
