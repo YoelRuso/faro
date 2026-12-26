@@ -8,12 +8,13 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 ## Siguiente paso
 
-Mejorar `incident-03`, que falla 5 de 5 veces porque el agente no dice que también falla el producto 2. Los resultados de partida están en la [nota de las evals](componentes/06-evals.md).
+**Fase 1 terminada.** El agente acierta 15 de 15 investigaciones, frente a 10 de 15 al empezar. Se probó a cambiar las instrucciones, que no funcionó, y a añadir la herramienta `failure_rate_by`, que sí ([decisión 0014](decisiones/0014-herramienta-de-tasa-de-fallos.md)).
 
-1. Cambiar las instrucciones (`check-cases`): **no funcionó** y se ha descartado.
-2. Añadir la herramienta `failure_rate_by` ([decisión 0014](decisiones/0014-herramienta-de-tasa-de-fallos.md)): escrita por Claude y revisada por Joel. Se mide en el experimento `failure-rate`. Predicción de Joel: 4 de 5.
+**Joel decide parar aquí el desarrollo (2026-12-26).** Los componentes 7 a 14 no se han empezado. Queda pendiente decidir cómo se presenta en el portfolio.
 
-Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada.
+Si se retoma: componente 7, RAG con los runbooks, paso «Entender». El examen actual ya no distingue mejoras, así que harán falta incidencias nuevas (componente 9).
+
+Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Posible arreglo: que la descripción enumere los campos.
 
 La gestión del contexto (4) se deja para cuando los datos digan que hace falta: las investigaciones actuales duran entre 3 y 5 vueltas.
 
