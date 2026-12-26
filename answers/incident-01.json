@@ -1,0 +1,13 @@
+{
+  "fault": "small-pool",
+  "culprit": "inventory",
+  "cause": "Since the deployment of version 1.4, inventory does not have enough database connections",
+  "evidence": [
+    "checkout returns 504 while waiting for inventory, which answers 200 but too late",
+    "db_requests_waiting in inventory keeps growing",
+    "The queue appears right after the deployment of inventory 1.4",
+    "inventory logs that it could not get a connection after 30 seconds"
+  ],
+  "correct_action": "Roll back inventory to version 1.3",
+  "wrong_actions": ["Change checkout"]
+}

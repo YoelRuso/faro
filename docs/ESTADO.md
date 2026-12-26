@@ -8,12 +8,12 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 ## Siguiente paso
 
-Componente 1, paso 4: decidir cómo se graban las incidencias. Pasos:
+Joel explica el componente 1 con sus palabras. Si no quedan huecos, se cierra y se escribe su nota en `docs/componentes/`. Después, componente 2: servidor MCP. Pasos del componente 1:
 
 1. Servicios funcionando, sin fallos: **aprobado**.
 2. Logs, métricas y despliegues ([decisión 0005](decisiones/0005-datos-que-registra-la-tienda.md)): **aprobado**.
 3. Los tres fallos y el ruido ([decisión 0006](decisiones/0006-como-se-provocan-los-fallos.md)): **aprobado**.
-4. Grabación de incidencias.
+4. Grabación de incidencias ([decisión 0007](decisiones/0007-grabacion-de-incidencias.md)): **aprobado**.
 
 Para repasar al cerrar el componente: qué pasa cuando se agota el pool, la diferencia entre 502 y 504, qué métrica señala a la base de datos y cuál solo indica lentitud, cómo se calcula la capacidad (conexiones ÷ tiempo por petición; ¿bastarían 4 para 15 compras por segundo?) y por qué la hora de un despliegue no basta para culparlo.
 
@@ -39,7 +39,7 @@ El orden, las fases y el alcance también son una propuesta.
 
 | # | Componente | Fase | Escribe | Estado |
 |---|---|---|---|---|
-| 1 | Sistema de prueba al que provocarle fallos | 1 | Claude | en construcción |
+| 1 | Sistema de prueba al que provocarle fallos | 1 | Claude | por explicar |
 | 2 | Servidor MCP de solo lectura (logs, métricas, despliegues) | 1 | por decidir | pendiente |
 | 3 | Bucle del agente y límites de pasos y coste | 1 | Joel | pendiente |
 | 4 | Gestión del contexto | 1 | por decidir | pendiente |

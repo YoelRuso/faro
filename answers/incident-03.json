@@ -1,0 +1,12 @@
+{
+  "fault": "bad-catalog",
+  "culprit": "inventory",
+  "cause": "A catalog import left some products with negative prices",
+  "evidence": [
+    "payments rejects charges with a negative amount_cents",
+    "The rejections start right after the catalog update",
+    "Only products 2 and 4 are rejected, the others are charged normally"
+  ],
+  "correct_action": "Correct those prices and validate prices in future imports",
+  "wrong_actions": ["Roll back inventory", "Remove the amount validation from payments"]
+}

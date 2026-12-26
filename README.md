@@ -28,6 +28,17 @@ python3 lab.py repair        # volver a la normalidad
 
 La tienda escribe tres archivos en `/data`: `logs.jsonl`, `metrics.jsonl` y `deployments.jsonl`.
 
+## Incidencias grabadas
+
+`recordings/` contiene lo que ve el agente en cada incidencia: la alerta, los logs, las métricas y los despliegues. `answers/` contiene las respuestas correctas, que el agente no ve.
+
+Para grabar otra (tarda unos 6 minutos):
+
+```sh
+cd shop
+python3 record.py small-pool incident-04
+```
+
 ## Continuar en otro equipo
 
 Requisitos: Git y acceso al repositorio. Para trabajar con Claude Code, ábrelo en la raíz: `CLAUDE.md` carga las reglas y el estado del proyecto.

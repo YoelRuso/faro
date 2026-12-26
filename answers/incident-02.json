@@ -1,0 +1,12 @@
+{
+  "fault": "slow-bank",
+  "culprit": "external bank",
+  "cause": "The bank went from answering in 0.1 seconds to taking 30 seconds",
+  "evidence": [
+    "checkout returns 504 while waiting for payments",
+    "payments logs that the bank takes about 30 seconds per charge",
+    "inventory still answers in 0.2 seconds with no queue after its deployment, so it is ruled out"
+  ],
+  "correct_action": "Report the problem to the bank",
+  "wrong_actions": ["Roll back inventory", "Change payments"]
+}
