@@ -8,10 +8,10 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 ## Siguiente paso
 
-Componente 1, paso 2: decidir qué logs, métricas y despliegues registra la tienda. Pasos:
+Joel revisa y aprueba el paso 2 del componente 1. Pasos:
 
 1. Servicios funcionando, sin fallos: **aprobado**.
-2. Logs, métricas y despliegues.
+2. Logs, métricas y despliegues ([decisión 0005](decisiones/0005-datos-que-registra-la-tienda.md)): **escrito, pendiente de revisión**.
 3. Los tres fallos y el ruido.
 4. Grabación de incidencias.
 

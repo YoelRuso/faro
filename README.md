@@ -12,8 +12,12 @@ Requisitos: Docker con Compose.
 cd shop
 docker compose up -d --build     # arrancar
 docker compose logs -f client   # ver las compras
-docker compose down              # apagar y borrar los datos
+docker compose exec checkout tail -f /data/logs.jsonl   # ver los logs
+docker compose down              # apagar; los registros se conservan
+docker compose down -v           # apagar y borrar también los registros
 ```
+
+La tienda escribe tres archivos en `/data`: `logs.jsonl`, `metrics.jsonl` y `deployments.jsonl`.
 
 ## Continuar en otro equipo
 

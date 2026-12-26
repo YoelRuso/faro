@@ -3,6 +3,7 @@
 import os
 from contextlib import asynccontextmanager
 
+import telemetry
 from fastapi import FastAPI, HTTPException
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, Field
@@ -26,6 +27,13 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="inventory", lifespan=lifespan)
+telemetry.setup(
+    app,
+    # How many requests are waiting for a free connection right now.
+    extra_metrics=lambda: {
+        "db_requests_waiting": pool.get_stats().get("requests_waiting", 0)
+    },
+)
 
 
 class Reservation(BaseModel):
@@ -48,5 +56,6 @@ def reserve(reservation: Reservation):
         ).fetchone()
 
     if row is None:
+        telemetry.log("WARNING", "Not enough units", **reservation.model_dump())
         raise HTTPException(409, "Not enough units of that product")
     return {"amount_cents": row[0] * reservation.quantity}
