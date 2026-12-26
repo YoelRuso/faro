@@ -2,7 +2,7 @@
 
 Agente de guardia que investiga incidencias en la nube: reúne evidencias de logs, métricas y despliegues, consulta runbooks y propone acciones que una persona aprueba.
 
-**Estado:** en construcción. De momento solo existe la tienda de prueba que vigilará el agente. El avance está en [docs/ESTADO.md](docs/ESTADO.md) y las decisiones en [docs/decisiones](docs/decisiones).
+**Estado:** en construcción. Existen la tienda de prueba, el servidor MCP y un primer bucle del agente. El avance está en [docs/ESTADO.md](docs/ESTADO.md) y las decisiones en [docs/decisiones](docs/decisiones).
 
 ## Arrancar la tienda de prueba
 
@@ -48,6 +48,15 @@ python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest                                   # tests
 .venv/bin/python -m ops_mcp.server incident-01     # arrancar con una incidencia
+```
+
+## Lanzar el agente
+
+Gasta saldo de la API de Claude, con un límite de 0,05 $ por investigación.
+
+```sh
+ant auth login   # o define ANTHROPIC_API_KEY. CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+.venv/bin/python -m harness incident-01
 ```
 
 ## Continuar en otro equipo

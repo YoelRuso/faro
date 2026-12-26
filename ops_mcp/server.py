@@ -28,8 +28,7 @@ def build_server(incident: Incident) -> MCPServer:
     def list_deployments() -> list[dict]:
         """List every deployment, oldest first: time, service, version and message.
 
-        Use it to find out what changed before a failure. A deployment close to
-        the failure is only a suspect: confirm it with metrics or logs.
+        Use it to find out what changed before a failure.
         """
         return sorted(incident.deployments, key=lambda event: event["time"])
 

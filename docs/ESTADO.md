@@ -10,10 +10,14 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 Componente 3, bucle del agente ([decisión 0009](decisiones/0009-bucle-del-agente.md)). Joel escribe estos trozos, de 5 a 10 líneas cada uno:
 
-1. Llamar al modelo una vez.
-2. Ejecutar la herramienta que pida.
-3. Guardar el resultado y repetir.
-4. Parar al terminar o al llegar al límite.
+1. Llamar al modelo una vez: **hecho** (`ask_model`, terminado por Claude).
+2. Ejecutar la herramienta que pida: **hecho** (`run_tools`, escrito por Joel).
+3. Guardar el resultado y repetir: **hecho** (`investigate`, escrito por Joel con correcciones de Claude).
+4. Parar al terminar o al llegar al límite: **hecho** (igual que el anterior).
+
+Falta la primera investigación real y que Joel explique el componente.
+
+Experimento para las evals: las instrucciones del agente empiezan cortas. Medir si mejora al añadir consejos como «lo que ocurre justo antes del fallo es sospechoso, no culpable».
 
 El resto de decisiones pendientes se toma cuando haga falta.
 
