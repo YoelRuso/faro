@@ -12,15 +12,24 @@ Componente 6, evals ([decisión 0012](decisiones/0012-evals.md)). El experimento
 
 1. Joel corrige 6 informes a mano: **hecho** (`experiments/baseline/hand_grades.json`, con tres notas revisadas después de comentarlas con Claude, antes de ejecutar el juez).
 2. Instrucciones del juez: empezadas por Joel y completadas por Claude con su criterio, **aprobadas**.
-3. Dos jueces ([decisión 0013](decisiones/0013-dos-jueces.md)): **hecho**. Se elige Jev. Antes de calcular resultados: arreglar el fallo B del laboratorio, volver a grabar `incident-02`, repetir sus 5 investigaciones y que Joel corrija 2.
-4. Cálculo de resultados (Joel) y tabla final (Claude).
-5. Comparar las notas de los dos jueces con las de Joel y elegir uno.
+3. Dos jueces ([decisión 0013](decisiones/0013-dos-jueces.md)): **hecho**. Se elige Jev. `incident-02` se ha vuelto a grabar sin el defecto del laboratorio.
+4. Resultados (`python -m evals.results baseline`): **hecho**. `is_success` y `summarize` los planteó Joel con una plantilla y los completó Claude.
+5. Comparar las notas del juez con las de Joel: **hecho**.
+
+Falta que Joel explique el componente para cerrarlo. Resultado del experimento `baseline`:
+
+| Incidencia | Acierto | Coste medio | Vueltas |
+|---|---|---|---|
+| `incident-01` | 5 de 5 | 0,0031 $ | 3,4 |
+| `incident-02` | 5 de 5 | 0,0055 $ | 4,8 |
+| `incident-03` | 0 de 5 | 0,0042 $ | 4,4 |
+| Total | 10 de 15 | 0,0043 $ | 4,2 |
+
+En `incident-03` falla siempre la causa, y una vez también el culpable. La acción es correcta en las cinco.
 
 Primer problema que medir: en `incident-03` el agente solo señala el producto 4 (2 de 2 ejecuciones). Posibles arreglos, sin tocar nada hasta tener evals: pedirle que compruebe más casos o darle una herramienta que cuente los fallos por producto.
 
 La gestión del contexto (4) se deja para cuando los datos digan que hace falta: las investigaciones actuales duran entre 3 y 5 vueltas.
-
-Mejora pendiente del laboratorio: al reiniciar el banco en el fallo B quedan errores de conexión de un segundo, que son una pista que no buscábamos.
 
 Experimento para las evals: las instrucciones del agente empiezan cortas. Medir si mejora al añadir consejos como «lo que ocurre justo antes del fallo es sospechoso, no culpable».
 

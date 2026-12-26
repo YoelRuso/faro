@@ -45,7 +45,8 @@ def small_pool() -> None:
 def slow_bank() -> None:
     deploy("inventory", "decoy-deployment")
     time.sleep(DECOY_LEAD_SECONDS)
-    deploy("bank", "slow-bank")
+    # Not a deployment: a restart would leave connection errors in the logs.
+    compose("exec", "-T", "bank", "touch", "/tmp/slow")
 
 
 def bad_catalog() -> None:
@@ -53,7 +54,7 @@ def bad_catalog() -> None:
 
 
 def repair() -> None:
-    deploy("bank")
+    compose("exec", "-T", "bank", "rm", "-f", "/tmp/slow")
     deploy("inventory")
     import_catalog(GOOD_PRICES)
 

@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-26T17:48:02.567+00:00",
+  "time": "2026-12-26T21:28:21.915+00:00",
   "service": "checkout",
-  "message": "94% of requests are failing"
+  "message": "95% of requests are failing"
 }

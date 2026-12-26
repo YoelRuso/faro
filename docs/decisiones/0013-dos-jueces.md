@@ -50,4 +50,4 @@ Los dos jueces coincidieron con Joel en **10 de 12 notas**, y discreparon en las
 
 ## Defecto encontrado en `incident-02`
 
-Al reiniciar el banco para volverlo lento, el laboratorio dejaba un segundo de errores de conexión. En `incident-02-1` e `incident-02-5`, el agente los tomó por la causa. Se corrige el laboratorio y se vuelve a grabar la incidencia.
+Al reiniciar el banco para volverlo lento, el laboratorio dejaba un segundo de errores de conexión. En `incident-02-1` e `incident-02-5`, el agente los tomó por la causa. Se ha corregido: el banco cambia de velocidad sin reiniciarse. La incidencia se ha vuelto a grabar y sus 5 investigaciones se han repetido. Las notas anteriores de `incident-02` corresponden a la grabación antigua, guardada en el commit `9730e54`.

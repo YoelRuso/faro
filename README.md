@@ -67,6 +67,8 @@ Cada investigación guarda su traza completa en `traces/`, fuera de Git.
 ```sh
 .venv/bin/python -m evals.experiment baseline      # 15 investigaciones, unos 0,06 $
 .venv/bin/python -m evals.grade_by_hand baseline   # corregir 6 informes a mano
+.venv/bin/python -m evals.grade baseline jev       # puntuar con el juez; usa OPENROUTER_API_KEY de .env
+.venv/bin/python -m evals.results baseline         # tabla de resultados
 ```
 
 ## Continuar en otro equipo
