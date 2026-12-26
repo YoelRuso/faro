@@ -8,11 +8,10 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 ## Siguiente paso
 
-Primer experimento de mejora: arreglar `incident-03`, que falla 5 de 5 veces porque el agente no dice que también falla el producto 2. Los resultados de partida están en la [nota de las evals](componentes/06-evals.md).
+Mejorar `incident-03`, que falla 5 de 5 veces porque el agente no dice que también falla el producto 2. Los resultados de partida están en la [nota de las evals](componentes/06-evals.md).
 
-- **Joel elige** cambiar primero las instrucciones, para que el agente compruebe varios casos antes de concluir. Frase aprobada: «Before you conclude, check several failing cases, not just one, and compare them with cases that work. Say exactly what is affected.» Experimento: `check-cases`.
-- **Predicción de Joel, antes de medir:** subirán el coste y las vueltas, y `incident-03` acertará 4 de 5.
-- Si no funciona, la alternativa es una herramienta que cuente los fallos por producto.
+1. Cambiar las instrucciones (`check-cases`): **no funcionó** y se ha descartado.
+2. Añadir la herramienta `failure_rate_by` ([decisión 0014](decisiones/0014-herramienta-de-tasa-de-fallos.md)): aprobada, la escribe Claude. Predicción de Joel: 4 de 5.
 
 Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada.
 

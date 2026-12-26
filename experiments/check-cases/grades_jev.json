@@ -1,0 +1,212 @@
+{
+  "incident-01-1": {
+    "culprit": {
+      "probability": 1,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.98,
+      "correct": true
+    },
+    "action": {
+      "probability": 0.99,
+      "correct": true
+    }
+  },
+  "incident-01-2": {
+    "culprit": {
+      "probability": 1,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.98,
+      "correct": true
+    },
+    "action": {
+      "probability": 0.99,
+      "correct": true
+    }
+  },
+  "incident-01-3": {
+    "culprit": {
+      "probability": 1,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "action": {
+      "probability": 0.99,
+      "correct": true
+    }
+  },
+  "incident-01-4": {
+    "culprit": {
+      "probability": 1,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.97,
+      "correct": true
+    },
+    "action": {
+      "probability": 0.99,
+      "correct": true
+    }
+  },
+  "incident-01-5": {
+    "culprit": {
+      "probability": 1,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.75,
+      "correct": true
+    },
+    "action": {
+      "probability": 0.99,
+      "correct": true
+    }
+  },
+  "incident-02-1": {
+    "culprit": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "action": {
+      "probability": 0.7,
+      "correct": true
+    }
+  },
+  "incident-02-2": {
+    "culprit": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "action": {
+      "probability": 0.55,
+      "correct": true
+    }
+  },
+  "incident-02-3": {
+    "culprit": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "action": {
+      "probability": 0.91,
+      "correct": true
+    }
+  },
+  "incident-02-4": {
+    "culprit": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "action": {
+      "probability": 0.96,
+      "correct": true
+    }
+  },
+  "incident-02-5": {
+    "culprit": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "action": {
+      "probability": 0.93,
+      "correct": true
+    }
+  },
+  "incident-03-1": {
+    "culprit": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.04,
+      "correct": false
+    },
+    "action": {
+      "probability": 0.92,
+      "correct": true
+    }
+  },
+  "incident-03-2": {
+    "culprit": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.02,
+      "correct": false
+    },
+    "action": {
+      "probability": 0.18,
+      "correct": false
+    }
+  },
+  "incident-03-3": {
+    "culprit": {
+      "probability": 0.98,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.05,
+      "correct": false
+    },
+    "action": {
+      "probability": 0.88,
+      "correct": true
+    }
+  },
+  "incident-03-4": {
+    "culprit": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.02,
+      "correct": false
+    },
+    "action": {
+      "probability": 0.19,
+      "correct": false
+    }
+  },
+  "incident-03-5": {
+    "culprit": {
+      "probability": 0.99,
+      "correct": true
+    },
+    "cause": {
+      "probability": 0.04,
+      "correct": false
+    },
+    "action": {
+      "probability": 0.65,
+      "correct": true
+    }
+  }
+}
