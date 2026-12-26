@@ -8,14 +8,14 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 ## Siguiente paso
 
-Joel revisa y aprueba el paso 2 del componente 1. Pasos:
+Componente 1, paso 3: decidir cómo se provocan los tres fallos y el ruido. Pasos:
 
 1. Servicios funcionando, sin fallos: **aprobado**.
-2. Logs, métricas y despliegues ([decisión 0005](decisiones/0005-datos-que-registra-la-tienda.md)): **escrito, pendiente de revisión**.
+2. Logs, métricas y despliegues ([decisión 0005](decisiones/0005-datos-que-registra-la-tienda.md)): **aprobado**.
 3. Los tres fallos y el ruido.
 4. Grabación de incidencias.
 
-Para repasar al cerrar el componente: qué pasa cuando se agota el pool y la diferencia entre 502 y 504.
+Para repasar al cerrar el componente: qué pasa cuando se agota el pool, la diferencia entre 502 y 504, y qué métrica señala a la base de datos y cuál solo indica lentitud.
 
 El resto de decisiones pendientes se toma cuando haga falta.
 
