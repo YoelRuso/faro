@@ -31,14 +31,16 @@ Añadir una dependencia relevante o cambiar un diseño ya aprobado también requ
 El repositorio es la única fuente de verdad: la memoria local de Claude y el CLAUDE.md global de Joel no viajan entre equipos.
 
 - **Al empezar:** comprueba si hay cambios remotos y resume en pocas líneas dónde quedó el proyecto.
+- **En un equipo nuevo:** comprueba que `git config user.email` es la dirección `noreply` de GitHub de Joel, para no publicar su correo personal.
 - **Al terminar:** actualiza `docs/ESTADO.md` y propone commit y push.
 - **Decisiones:** cada decisión importante aprobada va en `docs/decisiones/NNNN-titulo.md` con contexto, decisión, alternativas y consecuencias.
 
 ## Convenciones
 
 - Habla con Joel en español.
+- El código va en inglés: nombres, comentarios, docstrings, mensajes, logs, rutas y carpetas de código. La documentación y los commits, en español.
 - El agente se escribe en Python. Joel lo ha dado en la carrera y sabe usarlo, pero se le escapan cosas: explica lo menos básico (tipos avanzados, `async`, `pytest`, empaquetado) cuando aparezca, sin repasar lo elemental.
 - En Node, siempre pnpm (`pnpm add`, `pnpm dlx`), nunca npm ni yarn.
 - Nunca subas secretos: van en `.env`, y `.env.example` documenta las variables sin valores.
-- El portátil tiene 8 GB de RAM: el entorno local debe ser ligero.
+- Joel alterna entre un PC de sobremesa (16 GB de RAM) y un portátil (8 GB). Todo debe funcionar también en el portátil: el entorno local debe ser ligero.
 - El repositorio es privado, pero se hará público. Escribe todo como si ya lo fuera.

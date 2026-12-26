@@ -2,7 +2,18 @@
 
 Agente de guardia que investiga incidencias en la nube: reúne evidencias de logs, métricas y despliegues, consulta runbooks y propone acciones que una persona aprueba.
 
-**Estado:** en diseño, todavía sin código. El avance está en [docs/ESTADO.md](docs/ESTADO.md) y las decisiones en [docs/decisiones](docs/decisiones).
+**Estado:** en construcción. De momento solo existe la tienda de prueba que vigilará el agente. El avance está en [docs/ESTADO.md](docs/ESTADO.md) y las decisiones en [docs/decisiones](docs/decisiones).
+
+## Arrancar la tienda de prueba
+
+Requisitos: Docker con Compose.
+
+```sh
+cd shop
+docker compose up -d --build     # arrancar
+docker compose logs -f client   # ver las compras
+docker compose down              # apagar y borrar los datos
+```
 
 ## Continuar en otro equipo
 

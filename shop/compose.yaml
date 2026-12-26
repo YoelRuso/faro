@@ -1,0 +1,58 @@
+name: shop
+
+# Every service is built the same way; only the command changes.
+x-service: &service
+  build: .
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop # local only: the database is not published
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # -h checks the network: during the initial load only a local socket exists.
+      test: pg_isready -h 127.0.0.1 -U shop
+      interval: 2s
+      retries: 15
+
+  bank:
+    <<: *service
+    command: uvicorn bank:app --host 0.0.0.0
+    environment:
+      LATENCY_SECONDS: "0.1"
+
+  inventory:
+    <<: *service
+    command: uvicorn inventory:app --host 0.0.0.0
+    environment:
+      DATABASE_URL: postgresql://shop:shop@db/shop
+      DB_MAX_CONNECTIONS: "20"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  payments:
+    <<: *service
+    command: uvicorn payments:app --host 0.0.0.0
+    environment:
+      BANK_URL: http://bank:8000
+
+  checkout:
+    <<: *service
+    command: uvicorn checkout:app --host 0.0.0.0
+    environment:
+      INVENTORY_URL: http://inventory:8000
+      PAYMENTS_URL: http://payments:8000
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  client:
+    <<: *service
+    command: python client.py
+    environment:
+      CHECKOUT_URL: http://checkout:8000
+      PAUSE_SECONDS: "0.5"
+    depends_on: [checkout, inventory, payments, bank]

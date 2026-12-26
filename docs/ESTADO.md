@@ -4,11 +4,20 @@
 
 ## Dónde estamos
 
-Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y la comparación posterior con LangGraph ([decisión 0002](decisiones/0002-python-harness-a-mano-y-langgraph.md)). Modelo elegido: Claude Haiku 5.5 ([decisión 0003](decisiones/0003-modelo-claude-haiku-5-5.md)). Todavía no hay código.
+Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y la comparación posterior con LangGraph ([decisión 0002](decisiones/0002-python-harness-a-mano-y-langgraph.md)). Modelo elegido: Claude Haiku 5.5 ([decisión 0003](decisiones/0003-modelo-claude-haiku-5-5.md)). Diseño del sistema de prueba aprobado ([decisión 0004](decisiones/0004-sistema-de-prueba.md)) y paso 1 aprobado: la tienda funciona en `shop/`.
 
 ## Siguiente paso
 
-Componente 1, paso «Entender»: qué debe tener el sistema de prueba y qué fallos provocar. El resto de decisiones pendientes se toma cuando haga falta.
+Componente 1, paso 2: decidir qué logs, métricas y despliegues registra la tienda. Pasos:
+
+1. Servicios funcionando, sin fallos: **aprobado**.
+2. Logs, métricas y despliegues.
+3. Los tres fallos y el ruido.
+4. Grabación de incidencias.
+
+Para repasar al cerrar el componente: qué pasa cuando se agota el pool y la diferencia entre 502 y 504.
+
+El resto de decisiones pendientes se toma cuando haga falta.
 
 ## Decisiones pendientes
 
@@ -30,7 +39,7 @@ El orden, las fases y el alcance también son una propuesta.
 
 | # | Componente | Fase | Escribe | Estado |
 |---|---|---|---|---|
-| 1 | Sistema de prueba al que provocarle fallos | 1 | Claude | en diseño |
+| 1 | Sistema de prueba al que provocarle fallos | 1 | Claude | en construcción |
 | 2 | Servidor MCP de solo lectura (logs, métricas, despliegues) | 1 | por decidir | pendiente |
 | 3 | Bucle del agente y límites de pasos y coste | 1 | Joel | pendiente |
 | 4 | Gestión del contexto | 1 | por decidir | pendiente |
