@@ -5,7 +5,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.89,
+      "probability": 0.9,
       "correct": true
     },
     "action": {
@@ -19,7 +19,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.96,
+      "probability": 0.94,
       "correct": true
     },
     "action": {
@@ -47,7 +47,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.97,
+      "probability": 0.96,
       "correct": true
     },
     "action": {
@@ -89,11 +89,11 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.67,
+      "probability": 0.71,
       "correct": true
     },
     "action": {
-      "probability": 0.78,
+      "probability": 0.74,
       "correct": true
     }
   },
@@ -107,7 +107,7 @@
       "correct": true
     },
     "action": {
-      "probability": 0.86,
+      "probability": 0.88,
       "correct": true
     }
   },
@@ -121,8 +121,8 @@
       "correct": true
     },
     "action": {
-      "probability": 0.46,
-      "correct": false
+      "probability": 0.57,
+      "correct": true
     }
   },
   "incident-02-5": {
@@ -135,7 +135,7 @@
       "correct": true
     },
     "action": {
-      "probability": 0.89,
+      "probability": 0.9,
       "correct": true
     }
   },
@@ -145,11 +145,11 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.83,
+      "probability": 0.85,
       "correct": true
     },
     "action": {
-      "probability": 0.87,
+      "probability": 0.91,
       "correct": true
     }
   },
@@ -159,11 +159,11 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.56,
+      "probability": 0.58,
       "correct": true
     },
     "action": {
-      "probability": 0.92,
+      "probability": 0.91,
       "correct": true
     }
   },
@@ -173,11 +173,11 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.68,
+      "probability": 0.65,
       "correct": true
     },
     "action": {
-      "probability": 0.82,
+      "probability": 0.85,
       "correct": true
     }
   },
@@ -187,11 +187,11 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.63,
+      "probability": 0.52,
       "correct": true
     },
     "action": {
-      "probability": 0.94,
+      "probability": 0.91,
       "correct": true
     }
   },
@@ -201,11 +201,11 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.71,
+      "probability": 0.8,
       "correct": true
     },
     "action": {
-      "probability": 0.53,
+      "probability": 0.61,
       "correct": true
     }
   },
@@ -215,7 +215,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.76,
+      "probability": 0.69,
       "correct": true
     },
     "action": {
@@ -229,7 +229,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.82,
+      "probability": 0.86,
       "correct": true
     },
     "action": {
@@ -243,7 +243,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.79,
+      "probability": 0.89,
       "correct": true
     },
     "action": {
@@ -257,7 +257,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.82,
+      "probability": 0.8,
       "correct": true
     },
     "action": {
@@ -271,7 +271,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.74,
+      "probability": 0.66,
       "correct": true
     },
     "action": {
@@ -299,7 +299,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.89,
+      "probability": 0.88,
       "correct": true
     },
     "action": {
@@ -313,7 +313,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.93,
+      "probability": 0.87,
       "correct": true
     },
     "action": {
@@ -327,7 +327,7 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.9,
+      "probability": 0.86,
       "correct": true
     },
     "action": {
@@ -351,77 +351,77 @@
   },
   "incident-06-1": {
     "culprit": {
-      "probability": 0.88,
+      "probability": 0.87,
       "correct": true
     },
     "cause": {
-      "probability": 0.09,
-      "correct": false
+      "probability": 0.67,
+      "correct": true
     },
     "action": {
-      "probability": 0.16,
+      "probability": 0.11,
       "correct": false
     }
   },
   "incident-06-2": {
     "culprit": {
-      "probability": 0.23,
+      "probability": 0.25,
       "correct": false
     },
     "cause": {
-      "probability": 0.15,
-      "correct": false
+      "probability": 0.66,
+      "correct": true
     },
     "action": {
-      "probability": 0.79,
+      "probability": 0.8,
       "correct": true
     }
   },
   "incident-06-3": {
     "culprit": {
-      "probability": 0.09,
+      "probability": 0.1,
       "correct": false
     },
     "cause": {
-      "probability": 0.03,
+      "probability": 0.31,
       "correct": false
     },
     "action": {
-      "probability": 0.59,
+      "probability": 0.63,
       "correct": true
     }
   },
   "incident-06-4": {
     "culprit": {
-      "probability": 0.88,
+      "probability": 0.79,
       "correct": true
     },
     "cause": {
-      "probability": 0.1,
-      "correct": false
+      "probability": 0.62,
+      "correct": true
     },
     "action": {
-      "probability": 0.84,
+      "probability": 0.82,
       "correct": true
     }
   },
   "incident-06-5": {
     "culprit": {
-      "probability": 0.18,
+      "probability": 0.24,
       "correct": false
     },
     "cause": {
-      "probability": 0.06,
+      "probability": 0.4,
       "correct": false
     },
     "action": {
-      "probability": 0.08,
+      "probability": 0.12,
       "correct": false
     }
   },
   "incident-07-1": {
     "culprit": {
-      "probability": 0.99,
+      "probability": 1,
       "correct": true
     },
     "cause": {
@@ -429,7 +429,7 @@
       "correct": true
     },
     "action": {
-      "probability": 0.92,
+      "probability": 0.94,
       "correct": true
     }
   },
@@ -439,11 +439,11 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.96,
+      "probability": 0.95,
       "correct": true
     },
     "action": {
-      "probability": 0.66,
+      "probability": 0.76,
       "correct": true
     }
   },
@@ -453,11 +453,11 @@
       "correct": true
     },
     "cause": {
-      "probability": 0.96,
+      "probability": 0.95,
       "correct": true
     },
     "action": {
-      "probability": 0.37,
+      "probability": 0.26,
       "correct": false
     }
   },
@@ -471,7 +471,7 @@
       "correct": true
     },
     "action": {
-      "probability": 0.81,
+      "probability": 0.85,
       "correct": true
     }
   },
@@ -485,7 +485,7 @@
       "correct": true
     },
     "action": {
-      "probability": 0.9,
+      "probability": 0.92,
       "correct": true
     }
   }

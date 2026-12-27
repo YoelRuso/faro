@@ -26,7 +26,10 @@ def text(description: str) -> dict:
 REPORT_SCHEMA = {
     "type": "object",
     "properties": {
-        "culprit": text("Service or external system that causes the failure"),
+        "culprit": text(
+            "Component where the failure starts: a service, a database or an "
+            "external system"
+        ),
         "cause": text("What went wrong, in one sentence"),
         "evidence": {
             "type": "array",

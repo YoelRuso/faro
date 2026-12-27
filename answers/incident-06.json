@@ -1,9 +1,9 @@
 {
   "fault": "database-down",
   "culprit": "the database, not the inventory service",
-  "cause": "The database has shut down and does not respond",
+  "cause": "The database has stopped responding",
   "evidence": [
-    "inventory logs that PostgreSQL stopped suddenly (unexpected postmaster exit)",
+    "inventory logs that the database closed its connections unexpectedly and that it cannot connect again",
     "Right after that, inventory cannot get connections and its 30-second wait runs out",
     "There is no recent deployment, so it is not the same case as incident-01"
   ],

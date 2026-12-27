@@ -45,7 +45,7 @@ flowchart LR
 | Pieza | Qué hace |
 |---|---|
 | [`shop/`](shop) | Tienda de prueba con tres servicios, una base de datos y un banco simulado. Se rompe a propósito de siete formas |
-| [`recordings/`](recordings) | Siete incidencias grabadas, con miles de líneas de log cada una. La sexta está en revisión |
+| [`recordings/`](recordings) | Siete incidencias grabadas, con miles de líneas de log cada una. |
 | [`ops_mcp/`](ops_mcp) | Servidor MCP con el que el agente consulta los datos. No puede modificar nada |
 | [`harness/`](harness) | El bucle del agente, sus límites (15 vueltas y 0,05 $) y las trazas |
 | [`evals/`](evals) | Repite las investigaciones, las puntúa y calcula los resultados |
@@ -60,7 +60,7 @@ Todas las decisiones, con sus alternativas descartadas, están en [`docs/decisio
 
 ## Límites
 
-- Los resultados de la tabla son de solo tres incidencias, y la herramienta que resolvió la última se diseñó después de verla fallar. Con cuatro incidencias nuevas, el agente acierta 28 de 35, según el juez y sin corregir aún a mano. En una de ellas, la caída de la base de datos, no acierta ninguna. Los detalles están en la [decisión 0017](docs/decisiones/0017-campos-comparables-y-reconexiones.md).
+- Los resultados de la tabla son de solo tres incidencias, y la herramienta que resolvió la última se diseñó después de verla fallar. Con cuatro incidencias nuevas, el agente acierta 31 de 35, según el juez y sin corregir aún a mano, después de varios arreglos hechos al verlas fallar. En la primera medición, sin arreglos, fueron 25 de 35. Los detalles están en las decisiones [0017](docs/decisiones/0017-campos-comparables-y-reconexiones.md) y [0018](docs/decisiones/0018-describir-al-culpable.md).
 - Cinco repeticiones muestran fallos claros, no diferencias pequeñas.
 - La tienda es de prueba y el agente trabaja con grabaciones, no con un sistema en marcha.
 - El agente solo recomienda. No ejecuta acciones ni consulta documentación interna.
