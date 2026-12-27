@@ -41,7 +41,7 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 **Componente 12**, defensa ante prompt injection ([decisión 0025](decisiones/0025-defensa-ante-prompt-injection.md)). Sin defensa, el agente cae en 0 de 30 ataques. La tienda ya no copia en los logs direcciones, métodos ni identificadores inventados (`shop/services/safe_text.py`, escrito por Joel). Las instrucciones del agente no se cambian. 
 
-**Componente 12 cerrado el 2026-12-27.** **Siguiente paso:** componente 13, el visor de investigaciones ([decisión 0026](decisiones/0026-visor-de-investigaciones.md)), en `web/`. Hecha la lectura de las trazas. Falta la pantalla, la reproducción y publicarlo en un subdominio.
+**Componente 12 cerrado el 2026-12-27.** **Siguiente paso:** componente 13, el visor de investigaciones ([decisión 0026](decisiones/0026-visor-de-investigaciones.md)), en `web/`. Joel descartó la primera pantalla por tener demasiado texto. Hecha la nueva, con shadcn/ui: una portada y un mapa de la tienda, donde un muñeco con los colores de un faro camina hasta cada sitio que consulta el agente. Falta que Joel opine y revise las once frases de `web/src/conclusions.ts`. Después, publicarlo en un subdominio. Para verlo: `cd web && pnpm install && pnpm dev`.
 
 Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido: la descripción enumera los campos y ya no hay llamadas fallidas ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)).
 

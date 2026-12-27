@@ -10,7 +10,11 @@ const start = {
   alert: '{"time": "t", "service": "checkout", "message": "failing"}',
   model: "m",
 };
-const answer = (step: number) => ({ time: "t", event: "model_answer", step });
+const answer = (step: number) => ({
+  time: `2026-12-27T10:00:0${step}.000+00:00`,
+  event: "model_answer",
+  step,
+});
 const result = (name: string, failed = false) => ({
   time: "t",
   event: "tool_result",
@@ -35,6 +39,7 @@ test("groups the tools by the answer that asked for them", () => {
   expect(trace.steps.map((s) => s.calls.map((c) => c.name))).toEqual([["x", "y"], ["z"], []]);
   expect(trace.steps[0]?.calls[1]?.failed).toBe(true);
   expect(trace.alert.message).toBe("failing");
+  expect(trace.steps.map((s) => s.answeredAt)).toEqual([1, 2, 3]);
   expect(trace.seconds).toBe(12.5);
 });
 

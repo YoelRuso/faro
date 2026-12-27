@@ -1,0 +1,104 @@
+/** Where everything is on the map, and how Faro walks from one place to another. */
+
+import type { Target } from "./story";
+
+export type Place = Target | "customers";
+type Point = { x: number; y: number };
+type Link = [Place, Place];
+export type Layout = {
+  width: number;
+  height: number;
+  places: Record<Place, Point>;
+  /** Only for walking: it joins the shop with the shelf of documents. */
+  path: Link;
+};
+
+export const wide: Layout = {
+  width: 1000,
+  height: 600,
+  places: {
+    customers: { x: 80, y: 235 },
+    checkout: { x: 340, y: 235 },
+    inventory: { x: 620, y: 130 },
+    payments: { x: 620, y: 320 },
+    database: { x: 900, y: 130 },
+    bank: { x: 900, y: 320 },
+    changes: { x: 620, y: 510 },
+    logs: { x: 760, y: 510 },
+    runbooks: { x: 900, y: 510 },
+  },
+  path: ["checkout", "changes"],
+};
+
+export const tall: Layout = {
+  width: 400,
+  height: 548,
+  places: {
+    customers: { x: 200, y: 32 },
+    checkout: { x: 200, y: 162 },
+    inventory: { x: 70, y: 268 },
+    payments: { x: 330, y: 268 },
+    database: { x: 70, y: 380 },
+    bank: { x: 330, y: 380 },
+    changes: { x: 70, y: 492 },
+    logs: { x: 200, y: 492 },
+    runbooks: { x: 330, y: 492 },
+  },
+  path: ["checkout", "logs"],
+};
+
+export const links: Link[] = [
+  ["customers", "checkout"],
+  ["checkout", "inventory"],
+  ["checkout", "payments"],
+  ["inventory", "database"],
+  ["payments", "bank"],
+  ["changes", "logs"],
+  ["logs", "runbooks"],
+];
+
+/** The places that Faro goes through. There is only one way between two places. */
+export function getRoute(layout: Layout, from: Place, to: Place, previous?: Place): Place[] {
+  if (from === to) return [to];
+  for (const link of [...links, layout.path]) {
+    if (!link.includes(from)) continue;
+    const next = link[0] === from ? link[1] : link[0];
+    if (next === previous) continue;
+    const rest = getRoute(layout, next, to, from);
+    if (rest.length > 0) return [from, ...rest];
+  }
+  return [];
+}
+
+const EDGE = 40; // from the center of a place to the start of its line
+
+/** A point of the walk. On a place, Faro stands on top of it. */
+export type Stop = Point & { onTop: boolean };
+
+/** Faro jumps down from a place, walks along the line and jumps onto the next one. */
+export function getStops(layout: Layout, route: Place[]): Stop[] {
+  return route.flatMap((place, index) => {
+    const here = { ...layout.places[place], onTop: true };
+    const nextPlace = route[index + 1];
+    if (!nextPlace) return [here];
+    const next = layout.places[nextPlace];
+    const length = Math.hypot(next.x - here.x, next.y - here.y);
+    const x = ((next.x - here.x) / length) * EDGE;
+    const y = ((next.y - here.y) / length) * EDGE;
+    return [
+      here,
+      { x: here.x + x, y: here.y + y, onTop: false },
+      { x: next.x - x, y: next.y - y, onTop: false },
+    ];
+  });
+}
+
+/** The length of the walk up to each stop. */
+export function getDistances(stops: Stop[]): number[] {
+  let total = 0;
+  return stops.map((stop, index) => {
+    const previous = stops[index - 1];
+    if (previous) total += Math.hypot(stop.x - previous.x, stop.y - previous.y);
+    return total;
+  });
+}

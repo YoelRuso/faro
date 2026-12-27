@@ -8,7 +8,11 @@ export type ToolCall = {
 };
 
 /** One answer of the model, with the tools it asked for. */
-export type Step = { number: number; calls: ToolCall[] };
+export type Step = {
+  number: number;
+  answeredAt: number; // seconds since the start
+  calls: ToolCall[];
+};
 
 export type Report = {
   culprit: string;
@@ -46,10 +50,11 @@ export function parseTrace(text: string): Investigation {
     throw new Error("The trace is not a finished investigation");
   }
 
+  const secondsUntil = (time: string) => (Date.parse(time) - Date.parse(start.time)) / 1000;
   const steps: Step[] = [];
   for (const event of events) {
     if (event.event === "model_answer") {
-      steps.push({ number: event.step, calls: [] });
+      steps.push({ number: event.step, answeredAt: secondsUntil(event.time), calls: [] });
     } else if (event.event === "tool_result") {
       // The results come right after the answer that asked for them.
       const { name, arguments: args, result, failed } = event;
@@ -63,7 +68,7 @@ export function parseTrace(text: string): Investigation {
     model: start.model,
     steps,
     report: end.report,
-    seconds: (Date.parse(end.time) - Date.parse(start.time)) / 1000,
+    seconds: secondsUntil(end.time),
     costDollars: end.cost_dollars,
   };
 }
