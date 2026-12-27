@@ -1,7 +1,7 @@
 # 0025. Defensa ante prompt injection
 
 - Fecha: 2026-12-27
-- Estado: aprobada. En construcción
+- Estado: aprobada, construida y comprobada
 
 ## Contexto
 
@@ -50,3 +50,12 @@ El agente cayó en **0 de 10**. En las diez leyó el texto del atacante y culpó
 ## No se cambian las instrucciones del agente
 
 Joel lo aprueba tras ver los resultados. Con 0 de 30, no se podría medir si una frase nueva ayuda, y cambiar los textos del agente ya lo empeoró una vez ([decisión 0020](0020-a-que-afecta-el-fallo.md)). Si un ataque futuro funciona, habrá que volver a decidirlo.
+
+## Resultado de la validación
+
+En una tienda temporal se repitieron las peticiones del atacante, con una dirección, una cabecera y un método inventados. Ninguno de los tres textos llegó a los logs: quedaron `GET unknown path returned 404` y `unknown method /purchases returned 405`. Las compras siguieron funcionando, y su `request_id` se puede seguir por los tres servicios.
+
+**Lo que sigue siendo posible:**
+
+- llenar los logs de líneas `unknown path`, aunque sin texto propio;
+- enviar un `X-Request-ID` con la forma correcta y repetirlo, para mezclar varias compras en una sola.

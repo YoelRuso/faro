@@ -16,6 +16,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from safe_text import is_request_id, method_for_log, path_for_log
 
 SERVICE = os.environ["SERVICE_NAME"]
 VERSION = os.environ["VERSION"]
@@ -89,7 +90,9 @@ def setup(app: FastAPI, extra_metrics: Callable[[], dict] = dict) -> None:
     # A middleware wraps every request: it runs before and after the endpoint.
     @app.middleware("http")
     async def observe(request: Request, call_next):
-        request_id.set(request.headers.get("X-Request-ID") or uuid4().hex[:8])
+        # Anyone can send this header: an id with another form is replaced.
+        received_id = request.headers.get("X-Request-ID")
+        request_id.set(received_id if is_request_id(received_id) else uuid4().hex[:8])
         start = time.perf_counter()
         status = 500  # stays 500 if the endpoint raises an unexpected error
         try:
@@ -106,8 +109,10 @@ def setup(app: FastAPI, extra_metrics: Callable[[], dict] = dict) -> None:
             with finished_lock:
                 finished_requests.append((duration, status))
             level = "ERROR" if status >= 500 else "WARNING" if status >= 400 else "INFO"
+            method = method_for_log(request.method)
+            path = path_for_log(request.url.path, {route.path for route in app.routes})
             log(
                 level,
-                f"{request.method} {request.url.path} returned {status}",
+                f"{method} {path} returned {status}",
                 duration_ms=duration,
             )
