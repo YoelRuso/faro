@@ -33,7 +33,9 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 **Componente 9 cerrado el 2026-12-27.** El agente acierta 42 de 50 según el juez, 44 con las correcciones de Joel. Punto débil conocido: `incident-10`, 2 de 5.
 
-**Siguiente paso:** componente 7, RAG con los runbooks, paso «Decidir». Aprobada una base de unos 60 documentos ([decisión 0021](decisiones/0021-base-de-conocimientos.md)). Escritos los 60 en `runbooks/`; aprobados por Joel. No se trocean ([decisión 0022](decisiones/0022-runbooks-enteros.md)). Escrita y aprobada la ingesta, en `ops_mcp/runbooks.py`; falta que Joel termine de explicarla. Falta decidir cómo se buscan y dónde se guardan.
+**Componente 7 cerrado el 2026-12-27.** Aprobada una base de unos 60 documentos ([decisión 0021](decisiones/0021-base-de-conocimientos.md)). Escritos los 60 en `runbooks/`; aprobados por Joel. No se trocean ([decisión 0022](decisiones/0022-runbooks-enteros.md)). La ingesta está en `ops_mcp/runbooks.py`.
+
+**Siguiente paso:** componente 8, búsqueda y citas, paso «Entender». La escribe Joel. Falta decidir cómo se buscan (por palabras, con embeddings o con ambas) y dónde se guardan.
 
 Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido: la descripción enumera los campos y ya no hay llamadas fallidas ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)).
 
@@ -69,7 +71,7 @@ El orden, las fases y el alcance también son una propuesta.
 | 4 | Gestión del contexto | 1 | por decidir | aplazado |
 | 5 | Trazas | 1 | Claude | [cerrado](componentes/05-trazas.md) |
 | 6 | Evals con los 3 primeros fallos | 1 | Joel, con correcciones de Claude, y Claude | [cerrado](componentes/06-evals.md) |
-| 7 | RAG: ingesta de runbooks | 2 | Claude | por explicar |
+| 7 | RAG: ingesta de runbooks | 2 | Claude | [cerrado](componentes/07-ingesta-de-runbooks.md) |
 | 8 | RAG: búsqueda y citas | 2 | Joel | pendiente |
 | 9 | Evals ampliadas (unos 10 escenarios) y comparativas | 2 | Joel (respuestas, con correcciones de Claude, y predicción) y Claude (fallos, grabaciones y adaptación) | [cerrado](componentes/09-evals-ampliadas.md) |
 | 10 | Versión en LangGraph y comparación con el harness propio | 2 | por decidir | pendiente |
