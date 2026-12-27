@@ -11,5 +11,6 @@
   "wrong_actions": [
     "Roll back inventory",
     "Change payments"
-  ]
+  ],
+  "runbook_fact": "Report it to the bank as a priority 1 case"
 }

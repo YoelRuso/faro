@@ -1,0 +1,142 @@
+{
+  "incident-01-1": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-01-2": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-01-3": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-01-4": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-01-5": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-02-1": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-02-2": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-02-3": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-02-4": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-02-5": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-05-1": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-05-2": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-05-3": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-05-4": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-05-5": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-06-1": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-06-2": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-06-3": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-06-4": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-06-5": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-07-1": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-07-2": {
+    "probability": 0.99,
+    "correct": true
+  },
+  "incident-07-3": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-07-4": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-07-5": {
+    "probability": 0.99,
+    "correct": true
+  },
+  "incident-09-1": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-09-2": {
+    "probability": 0.99,
+    "correct": true
+  },
+  "incident-09-3": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-09-4": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-09-5": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-10-1": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-10-2": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-10-3": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-10-4": {
+    "probability": 1,
+    "correct": true
+  },
+  "incident-10-5": {
+    "probability": 1,
+    "correct": true
+  }
+}

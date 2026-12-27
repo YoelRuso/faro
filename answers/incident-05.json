@@ -11,5 +11,6 @@
   "wrong_actions": [
     "Fix the bank service",
     "Report the problem to the bank"
-  ]
+  ],
+  "runbook_fact": "Do not open a case with the bank"
 }

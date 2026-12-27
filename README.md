@@ -1,6 +1,6 @@
 # Faro
 
-Un agente de IA que hace de ingeniero de guardia. Recibe una alerta de una tienda en línea, investiga con logs, métricas y despliegues, y entrega un informe con el culpable, la causa, las pruebas y una acción recomendada.
+Un agente de IA que hace de ingeniero de guardia. Recibe una alerta de una tienda en línea, investiga con logs, métricas y despliegues, busca en las guías internas de la empresa (*runbooks*) y entrega un informe con el culpable, la causa, las pruebas y una acción recomendada.
 
 El bucle del agente está escrito a mano, sin frameworks, y cada cambio se mide con evaluaciones repetidas.
 
@@ -15,6 +15,18 @@ Tres incidencias, cinco investigaciones de cada una por experimento, con Claude 
 | Con una herramienta más | 5/5 | 5/5 | **5/5** | 15/15 | 0,0049 $ |
 
 Una investigación solo cuenta como correcta si acierta el culpable, la causa y la acción. Suelen tardar unos 15 segundos.
+
+### Con runbooks
+
+Diez incidencias, cinco investigaciones de cada una por versión. En siete hay un runbook con un dato que no se puede deducir de los logs, como copiar el disco antes de arrancar la base de datos:
+
+| Versión | Runbook citado | Dato en la acción | Coste medio |
+|---|---|---|---|
+| Sin runbooks | | 5/35 | 0,0039 $ |
+| Buscando en los runbooks | 50/50 | 35/35 | 0,0043 $ |
+| Con todos en las instrucciones | 50/50 | 35/35 | 0,0077 $ |
+
+La búsqueda es por palabras, sin embeddings: se midió antes y encontraba el documento correcto en 14 de 14 consultas. Los límites de esta prueba están en la [decisión 0024](docs/decisiones/0024-runbooks-en-el-agente.md).
 
 ### Qué pasó con los precios negativos
 
@@ -35,8 +47,9 @@ flowchart LR
         bucle[Bucle con límites<br>de vueltas y coste]
     end
     bucle <--> modelo[Claude Haiku 5.5]
-    bucle <--> mcp[Servidor MCP<br>5 herramientas de lectura]
+    bucle <--> mcp[Servidor MCP<br>6 herramientas de lectura]
     mcp --- datos[(Logs, métricas<br>y despliegues)]
+    mcp --- guias[(60 runbooks)]
     bucle --> informe([Informe])
     bucle --> traza[(Traza)]
     traza --> evals[Evals: un juez<br>compara con la respuesta]
@@ -46,6 +59,7 @@ flowchart LR
 |---|---|
 | [`shop/`](shop) | Tienda de prueba con tres servicios, una base de datos y un banco simulado. Se rompe a propósito de diez formas |
 | [`recordings/`](recordings) | Diez incidencias grabadas, con miles de líneas de log cada una. |
+| [`runbooks/`](runbooks) | 60 documentos internos de la tienda. Algunos son trampas o están obsoletos |
 | [`ops_mcp/`](ops_mcp) | Servidor MCP con el que el agente consulta los datos. No puede modificar nada |
 | [`harness/`](harness) | El bucle del agente, sus límites (15 vueltas y 0,05 $) y las trazas |
 | [`evals/`](evals) | Repite las investigaciones, las puntúa y calcula los resultados |
@@ -60,10 +74,11 @@ Todas las decisiones, con sus alternativas descartadas, están en [`docs/decisio
 
 ## Límites
 
-- Los resultados de la tabla son de solo tres incidencias, y la herramienta que resolvió la última se diseñó después de verla fallar. Con diez incidencias, acierta 42 de 50 según el juez, y 44 tras corregir nueve informes a mano. En las tres últimas, medidas sin retocarlo después de verlas, acierta 11 de 15. Los detalles están en la [decisión 0019](docs/decisiones/0019-tres-incidencias-hasta-diez.md).
+- Los resultados de la primera tabla son de solo tres incidencias, y la herramienta que resolvió la última se diseñó después de verla fallar. Con diez incidencias y runbooks, acierta el diagnóstico en 45 de 50, según el juez. Sin runbooks eran 42, o 39 con las correcciones de Joel. En las tres últimas incidencias, medidas antes de retocar nada, acertó 11 de 15. Los detalles están en las decisiones [0019](docs/decisiones/0019-tres-incidencias-hasta-diez.md) y [0024](docs/decisiones/0024-runbooks-en-el-agente.md).
+- Los runbooks están escritos para estas incidencias y citan los errores literales. Con documentación real, la búsqueda sería más difícil.
 - Cinco repeticiones muestran fallos claros, no diferencias pequeñas.
 - La tienda es de prueba y el agente trabaja con grabaciones, no con un sistema en marcha.
-- El agente solo recomienda. No ejecuta acciones ni consulta documentación interna.
+- El agente solo recomienda. No ejecuta acciones.
 
 ## Probarlo
 

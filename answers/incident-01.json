@@ -9,5 +9,6 @@
     "inventory logs that it could not get a connection after 30 seconds"
   ],
   "correct_action": "Roll back inventory to version 1.3",
-  "wrong_actions": ["Change checkout"]
+  "wrong_actions": ["Change checkout"],
+  "runbook_fact": "Do not raise the pool above 20 connections"
 }

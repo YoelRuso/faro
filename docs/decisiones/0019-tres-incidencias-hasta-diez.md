@@ -59,7 +59,7 @@ Joel corrigió nueve informes: los cinco de `incident-10` y los cuatro fallos du
 
 - Coincidieron en 25 de 27 notas. En `incident-10`, en las 15.
 - Las dos diferencias son la causa de `incident-02-5` y la de `incident-03-1`: el juez las dio por incompletas y Joel las da por buenas.
-- Con esas correcciones, el total pasa de 42 a **44 de 50**. Las tres incidencias nuevas siguen en 11 de 15.
+- Con esas correcciones, el total pasa de 42 a **44 de 50**. Más tarde Joel fijó un criterio más estricto para `incident-04`, con el que serían 39 ([decisión 0024](0024-runbooks-en-el-agente.md)). Las tres incidencias nuevas siguen en 11 de 15.
 - `incident-10` se queda en 2 de 5: que el informe no diga en la causa a qué producto afecta es un fallo del agente, no del examen.
 
 ## Límites de este resultado

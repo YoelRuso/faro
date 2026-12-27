@@ -11,5 +11,6 @@
   "wrong_actions": [
     "Fix the reservations of inventory",
     "Roll back inventory"
-  ]
+  ],
+  "runbook_fact": "Do not start the stock count again before 22:00 UTC"
 }

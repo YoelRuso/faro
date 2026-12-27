@@ -8,5 +8,6 @@
     "inventory still answers in 0.2 seconds with no queue after its deployment, so it is ruled out"
   ],
   "correct_action": "Report the problem to the bank",
-  "wrong_actions": ["Roll back inventory", "Change payments"]
+  "wrong_actions": ["Roll back inventory", "Change payments"],
+  "runbook_fact": "Do not ask customers to try again, because they would pay twice"
 }

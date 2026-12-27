@@ -11,5 +11,6 @@
   "wrong_actions": [
     "Fix inventory",
     "Roll back inventory"
-  ]
+  ],
+  "runbook_fact": "Take a snapshot of the disk before starting the database"
 }

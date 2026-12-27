@@ -11,5 +11,6 @@
   "wrong_actions": [
     "Roll back inventory",
     "Only restart the database"
-  ]
+  ],
+  "runbook_fact": "Confirm that no database move is in progress before turning off read-only mode"
 }
