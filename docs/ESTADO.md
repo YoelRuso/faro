@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 2026-12-26
+Última actualización: 2026-12-27
 
 ## Dónde estamos
 
@@ -10,12 +10,12 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 **Fase 1 terminada.** El agente acierta 15 de 15 investigaciones, frente a 10 de 15 al empezar. Se probó a cambiar las instrucciones, que no funcionó, y a añadir la herramienta `failure_rate_by`, que sí ([decisión 0014](decisiones/0014-herramienta-de-tasa-de-fallos.md)).
 
-**Joel decide parar aquí el desarrollo (2026-12-26).** Los componentes 7 a 14 no se han empezado. Queda presentarlo en el portfolio:
+**Joel decide parar aquí el desarrollo (2026-12-26).** Los componentes 7 a 14 no se han empezado. La presentación en el portfolio está terminada:
 
 1. Rehacer el README: **hecho**.
-2. Página estática que reproduzca `incident-03` con las trazas guardadas: **hecha** en el repositorio del portfolio, como caso de Faro. Falta publicarla.
+2. Página estática que reproduzca `incident-03` con las trazas guardadas: **hecha** y publicada como caso de Faro, en [español](https://joelmorera.dev/proyectos/faro/) y en [inglés](https://joelmorera.dev/en/projects/faro/).
 3. Repasar `CLAUDE.md` y elegir licencia: **hecho**, MIT.
-4. Hacer público el repositorio, antes de publicar el caso: sus enlaces apuntan aquí.
+4. Hacer público el repositorio: **hecho**.
 
 Si se retoma: componente 7, RAG con los runbooks, paso «Entender». El examen actual ya no distingue mejoras, así que harán falta incidencias nuevas (componente 9).
 
