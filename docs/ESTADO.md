@@ -29,7 +29,7 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
    - Joel escribe `answers/incident-08.json` a `incident-10.json` y anota su predicción en la decisión 0019: **hecho**, con correcciones y traducción de Claude.
    - Medir al agente sin retocarlo: **hecho**, experimento `ten-incidents`, 42 de 50 según el juez y 11 de 15 en las tres nuevas, lo mismo que predijo Joel en total. `incident-10` acierta 2 de 5.
    - Joel corrige informes a mano para comprobar al juez: **hecho**, nueve informes y 25 de 27 notas iguales. Con sus correcciones son 44 de 50.
-   - Decidir si se mejora al agente en `incident-10`, donde no siempre comprueba a qué productos afecta el fallo, o se cierra el componente: **siguiente paso**.
+   - Un único intento de mejorar `incident-10`: la causa del informe dice a qué compras afecta ([decisión 0020](decisiones/0020-a-que-afecta-el-fallo.md)). Hecho el cambio; medirlo es el **siguiente paso**. Después, Joel explica el componente y se cierra.
 
 Después: componente 7, RAG con los runbooks, paso «Entender».
 
