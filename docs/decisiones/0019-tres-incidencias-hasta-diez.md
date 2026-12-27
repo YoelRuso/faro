@@ -1,7 +1,7 @@
 # 0019. Tres incidencias más, hasta diez
 
 - Fecha: 2026-12-27
-- Estado: aprobada. Sin medir todavía
+- Estado: aprobada. Medida, con nueve informes corregidos a mano
 
 ## Contexto
 
@@ -37,3 +37,34 @@ Los arreglos de las decisiones [0017](0017-campos-comparables-y-reconexiones.md)
 
 - Cada experimento pasa de 35 a 50 investigaciones.
 - Las siete grabaciones anteriores siguen valiendo: sin los fallos nuevos, los servicios registran lo mismo. El defecto de las conexiones no aparece en `incident-01`, `incident-06` ni `incident-09`, las otras con errores no controlados.
+
+## Resultado
+
+Experimento `ten-incidents`, con el mismo agente que `culprit-component`. Aciertos según el juez:
+
+| Experimento | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | Total | Coste medio |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `culprit-component` | 5 | 4 | 4 | 4 | 5 | 4 | 5 | | | | 31 de 35 | 0,0038 $ |
+| `ten-incidents` | 5 | 4 | 3 | 5 | 5 | 4 | 5 | 5 | 4 | 2 | 42 de 50 | 0,0039 $ |
+
+- **Predicción de Joel:** 4, 3 y 4. Resultado: 5, 4 y 2. El total coincide, 11 de 15, pero el reparto no.
+- **Las incidencias nuevas salen peor que las conocidas:** 11 de 15 (73 %) frente a 31 de 35 (89 %). Son pocas repeticiones, y casi toda la diferencia viene de `incident-10`.
+- **Descripción del culpable (0018):** en `incident-09`, el juez da por buena la base de datos como culpable en los cinco informes.
+- **Campos comparables (0017):** en `incident-10`, los tres informes que fallan tienen mal la causa y ninguno dice en ella que solo falla el producto 1. Dos no usaron `failure_rate_by`; el tercero sí, y lo cita en las pruebas, pero no en la causa. La herramienta funciona, pero el agente no siempre la usa.
+- **Trampa de `incident-08`:** ninguno de los cinco informes culpó al despliegue inocente de `inventory`.
+
+## Joel y el juez
+
+Joel corrigió nueve informes: los cinco de `incident-10` y los cuatro fallos dudosos. Fijó dos criterios para `incident-10`: el culpable tiene que señalar el recuento y la causa tiene que nombrar el producto 1.
+
+- Coincidieron en 25 de 27 notas. En `incident-10`, en las 15.
+- Las dos diferencias son la causa de `incident-02-5` y la de `incident-03-1`: el juez las dio por incompletas y Joel las da por buenas.
+- Con esas correcciones, el total pasa de 42 a **44 de 50**. Las tres incidencias nuevas siguen en 11 de 15.
+- `incident-10` se queda en 2 de 5: que el informe no diga en la causa a qué producto afecta es un fallo del agente, no del examen.
+
+## Límites de este resultado
+
+- Joel había visto las notas del juez antes de corregir y respondió a preguntas preparadas por Claude, que propuso las partes que veía claras. No es una corrección a ciegas.
+- Se revisaron sobre todo fallos, así que la corrección solo podía subir el total. Los otros 41 informes tienen solo la nota del juez.
+- Cuatro de los ocho fallos según el juez están cerca del límite del juez, con una probabilidad de entre 0,3 y 0,5 en la única parte mal: `incident-02-5`, `incident-03-1`, `incident-06-5` e `incident-09-1`.
+- Si se cambia el agente después de ver esto, estas tres incidencias dejan de ser una prueba limpia.

@@ -60,7 +60,7 @@ Todas las decisiones, con sus alternativas descartadas, están en [`docs/decisio
 
 ## Límites
 
-- Los resultados de la tabla son de solo tres incidencias, y la herramienta que resolvió la última se diseñó después de verla fallar. Con cuatro incidencias nuevas, el agente acierta 31 de 35, según el juez y sin corregir aún a mano, después de varios arreglos hechos al verlas fallar. En la primera medición, sin arreglos, fueron 25 de 35. Los detalles están en las decisiones [0017](docs/decisiones/0017-campos-comparables-y-reconexiones.md) y [0018](docs/decisiones/0018-describir-al-culpable.md).
+- Los resultados de la tabla son de solo tres incidencias, y la herramienta que resolvió la última se diseñó después de verla fallar. Con diez incidencias, acierta 42 de 50 según el juez, y 44 tras corregir nueve informes a mano. En las tres últimas, medidas sin retocarlo después de verlas, acierta 11 de 15. Los detalles están en la [decisión 0019](docs/decisiones/0019-tres-incidencias-hasta-diez.md).
 - Cinco repeticiones muestran fallos claros, no diferencias pequeñas.
 - La tienda es de prueba y el agente trabaja con grabaciones, no con un sistema en marcha.
 - El agente solo recomienda. No ejecuta acciones ni consulta documentación interna.

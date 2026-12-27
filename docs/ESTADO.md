@@ -27,7 +27,9 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 6. Tres incidencias más, hasta diez, como prueba limpia de los arreglos ([decisión 0019](decisiones/0019-tres-incidencias-hasta-diez.md)):
    - Fallos en `lab.py`, grabaciones y evals adaptadas a diez incidencias: **hecho**.
    - Joel escribe `answers/incident-08.json` a `incident-10.json` y anota su predicción en la decisión 0019: **hecho**, con correcciones y traducción de Claude.
-   - Medir al agente sin retocarlo: **siguiente paso**.
+   - Medir al agente sin retocarlo: **hecho**, experimento `ten-incidents`, 42 de 50 según el juez y 11 de 15 en las tres nuevas, lo mismo que predijo Joel en total. `incident-10` acierta 2 de 5.
+   - Joel corrige informes a mano para comprobar al juez: **hecho**, nueve informes y 25 de 27 notas iguales. Con sus correcciones son 44 de 50.
+   - Decidir si se mejora al agente en `incident-10`, donde no siempre comprueba a qué productos afecta el fallo, o se cierra el componente: **siguiente paso**.
 
 Después: componente 7, RAG con los runbooks, paso «Entender».
 

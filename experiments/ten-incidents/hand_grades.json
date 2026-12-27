@@ -1,0 +1,47 @@
+{
+  "incident-10-1": {
+    "culprit": true,
+    "cause": true,
+    "action": true
+  },
+  "incident-10-2": {
+    "culprit": true,
+    "cause": true,
+    "action": true
+  },
+  "incident-10-3": {
+    "culprit": true,
+    "cause": false,
+    "action": true
+  },
+  "incident-10-4": {
+    "culprit": true,
+    "cause": false,
+    "action": true
+  },
+  "incident-10-5": {
+    "culprit": false,
+    "cause": false,
+    "action": true
+  },
+  "incident-02-5": {
+    "culprit": true,
+    "cause": true,
+    "action": true
+  },
+  "incident-03-1": {
+    "culprit": true,
+    "cause": true,
+    "action": true
+  },
+  "incident-06-5": {
+    "culprit": true,
+    "cause": true,
+    "action": false
+  },
+  "incident-09-1": {
+    "culprit": true,
+    "cause": true,
+    "action": false
+  }
+}
