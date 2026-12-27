@@ -41,7 +41,11 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 **Componente 12**, defensa ante prompt injection ([decisión 0025](decisiones/0025-defensa-ante-prompt-injection.md)). Sin defensa, el agente cae en 0 de 30 ataques. La tienda ya no copia en los logs direcciones, métodos ni identificadores inventados (`shop/services/safe_text.py`, escrito por Joel). Las instrucciones del agente no se cambian. 
 
-**Componente 12 cerrado el 2026-12-27.** **Siguiente paso:** componente 13, el visor de investigaciones ([decisión 0026](decisiones/0026-visor-de-investigaciones.md)), en `web/`. Joel descartó la primera pantalla por tener demasiado texto. La actual, con shadcn/ui, tiene una portada, cinco escenas que explican el problema, un mapa donde un muñeco con los colores de un faro camina hasta cada sitio que consulta el agente, y un cierre con los resultados. Falta que Joel revise las frases de `web/src/conclusions.ts`, `web/src/discoveries.ts` y `web/src/Epilogue.tsx`, y probarla en Firefox y en un móvil real. Se publica en `faro.joelmorera.dev` ([decisión 0027](decisiones/0027-publicar-la-web-en-aws.md)): ya está publicada ([despliegue.md](despliegue.md)). Queda actualizar el README y la página de Faro en el portfolio. Para verlo: `cd web && pnpm install && pnpm dev`.
+**Componente 12 cerrado el 2026-12-27.**
+
+**Componente 13 cerrado el 2026-12-27.** El visor está en `web/` y publicado en [faro.joelmorera.dev](https://faro.joelmorera.dev), probado en Firefox y en un móvil real. Cada push a `main` lo publica si pasan los tests ([despliegue.md](despliegue.md)). El README y la página de Faro en el portfolio ya cuentan la versión actual. Para verlo en local: `cd web && pnpm install && pnpm dev`. Joel puede repasar cuando quiera las frases de `web/src/conclusions.ts`, `web/src/discoveries.ts` y `web/src/Epilogue.tsx`.
+
+**Siguiente paso:** dejar de usar el usuario raíz de AWS y después el componente 11, los permisos y la aprobación humana.
 
 Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido: la descripción enumera los campos y ya no hay llamadas fallidas ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)).
 
@@ -81,5 +85,5 @@ El orden, las fases y el alcance también son una propuesta.
 | 10 | Versión en LangGraph y comparación con el harness propio | 2 | por decidir | pendiente |
 | 11 | Permisos y aprobación humana del rollback | 3 | Joel | pendiente |
 | 12 | Defensa ante prompt injection | 3 | Joel (validación) y Claude (ataques, tests y conexión) | [cerrado](componentes/12-defensa-ante-prompt-injection.md) |
-| 13 | Web: visor de investigaciones (las aprobaciones, con el componente 11) | 4 | Claude | en construcción |
+| 13 | Web: visor de investigaciones (las aprobaciones, con el componente 11) | 4 | Claude | [cerrado](componentes/13-visor-de-investigaciones.md) |
 | 14 | Infraestructura en AWS y CI/CD | 4 | Claude | en construcción: la de la web |

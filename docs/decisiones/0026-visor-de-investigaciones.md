@@ -1,7 +1,7 @@
 # 0026. Visor de investigaciones
 
 - Fecha: 2026-12-27
-- Estado: aprobada. En construcción
+- Estado: aprobada y publicada
 
 ## Contexto
 
@@ -50,4 +50,4 @@ Joel eligió el titular, los colores del muñeco, que camine por el mapa y que e
 ## Consecuencias
 
 - Las trazas no guardan el razonamiento del modelo: se ve qué hace, no qué piensa.
-- Joel quiere publicarla en un subdominio propio. El despliegue crea recursos en AWS y se aprobará aparte.
+- Se publica en un subdominio propio ([decisión 0027](0027-publicar-la-web-en-aws.md)).

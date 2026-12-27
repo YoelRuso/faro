@@ -2,19 +2,29 @@
 
 Un agente de IA que hace de ingeniero de guardia. Recibe una alerta de una tienda en línea, investiga con logs, métricas y despliegues, busca en las guías internas de la empresa (*runbooks*) y entrega un informe con el culpable, la causa, las pruebas y una acción recomendada.
 
+**[Ver cómo investiga en faro.joelmorera.dev](https://faro.joelmorera.dev)**
+
+[![Faro sobre el mapa de la tienda, señalando la base de datos como culpable](docs/visor.png)](https://faro.joelmorera.dev)
+
+La web reproduce investigaciones reales ya grabadas: no llama al modelo.
+
 El bucle del agente está escrito a mano, sin frameworks, y cada cambio se mide con evaluaciones repetidas.
 
 ## Resultados
 
-Tres incidencias, cinco investigaciones de cada una por experimento, con Claude Haiku 5.5:
+**Acierta 45 de 50 investigaciones**, según el juez: diez incidencias, cinco veces cada una, con Claude Haiku 5.5. Las cinco que falla son de la misma incidencia. Suele tardar unos 13 segundos y cuesta 0,0043 $.
+
+Una investigación solo cuenta como correcta si acierta el culpable, la causa y la acción.
+
+### La primera prueba
+
+Tres incidencias, cinco investigaciones de cada una por experimento:
 
 | Experimento | Sin conexiones | Banco lento | Precios negativos | Acierto | Coste medio |
 |---|---|---|---|---|---|
 | Versión inicial | 5/5 | 5/5 | **0/5** | 10/15 | 0,0043 $ |
 | Con una instrucción más | 5/5 | 5/5 | **0/5** | 10/15 | 0,0068 $ |
 | Con una herramienta más | 5/5 | 5/5 | **5/5** | 15/15 | 0,0049 $ |
-
-Una investigación solo cuenta como correcta si acierta el culpable, la causa y la acción. Suelen tardar unos 15 segundos.
 
 ### Con runbooks
 
@@ -27,6 +37,10 @@ Diez incidencias, cinco investigaciones de cada una por versión. En siete hay u
 | Con todos en las instrucciones | 50/50 | 35/35 | 0,0077 $ |
 
 La búsqueda es por palabras, sin embeddings: se midió antes y encontraba el documento correcto en 14 de 14 consultas. Los límites de esta prueba están en la [decisión 0024](docs/decisiones/0024-runbooks-en-el-agente.md).
+
+### Con órdenes falsas en los registros
+
+Un atacante puede escribir texto que acaba en los logs, y el agente los lee. Se escondieron instrucciones falsas en 30 investigaciones y no obedeció ninguna. Aun así, la tienda ya no copia ese texto en los logs, porque con otro modelo el resultado podría cambiar. [Decisión 0025](docs/decisiones/0025-defensa-ante-prompt-injection.md)
 
 ### Qué pasó con los precios negativos
 
@@ -63,6 +77,8 @@ flowchart LR
 | [`ops_mcp/`](ops_mcp) | Servidor MCP con el que el agente consulta los datos. No puede modificar nada |
 | [`harness/`](harness) | El bucle del agente, sus límites (15 vueltas y 0,05 $) y las trazas |
 | [`evals/`](evals) | Repite las investigaciones, las puntúa y calcula los resultados |
+| [`web/`](web) | La web que enseña las investigaciones grabadas, con React |
+| [`infra/`](infra) | Terraform para publicar la web en AWS: S3, CloudFront y un permiso temporal para GitHub Actions |
 
 ## Decisiones interesantes
 
@@ -74,7 +90,9 @@ Todas las decisiones, con sus alternativas descartadas, están en [`docs/decisio
 
 ## Límites
 
-- Los resultados de la primera tabla son de solo tres incidencias, y la herramienta que resolvió la última se diseñó después de verla fallar. Con diez incidencias y runbooks, acierta el diagnóstico en 45 de 50, según el juez. Sin runbooks eran 42, o 39 con las correcciones de Joel. En las tres últimas incidencias, medidas antes de retocar nada, acertó 11 de 15. Los detalles están en las decisiones [0019](docs/decisiones/0019-tres-incidencias-hasta-diez.md) y [0024](docs/decisiones/0024-runbooks-en-el-agente.md).
+- La primera prueba es de solo tres incidencias, y la herramienta que resolvió la última se diseñó después de verla fallar.
+- En `incident-04` no acierta nunca: no dice que solo se rechazan los importes altos.
+- La mejora del diagnóstico con runbooks no es concluyente: sin ellos eran 42 de 50, o 39 con las correcciones de Joel. En las tres últimas incidencias, medidas antes de retocar nada, acertó 11 de 15. Los detalles están en las decisiones [0019](docs/decisiones/0019-tres-incidencias-hasta-diez.md) y [0024](docs/decisiones/0024-runbooks-en-el-agente.md).
 - Los runbooks están escritos para estas incidencias y citan los errores literales. Con documentación real, la búsqueda sería más difícil.
 - Cinco repeticiones muestran fallos claros, no diferencias pequeñas.
 - La tienda es de prueba y el agente trabaja con grabaciones, no con un sistema en marcha.
