@@ -45,7 +45,11 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 **Componente 13 cerrado el 2026-12-27.** El visor está en `web/` y publicado en [faro.joelmorera.dev](https://faro.joelmorera.dev), probado en Firefox y en un móvil real. Cada push a `main` lo publica si pasan los tests ([despliegue.md](despliegue.md)). El README y la página de Faro en el portfolio ya cuentan la versión actual. Para verlo en local: `cd web && pnpm install && pnpm dev`. Joel puede repasar cuando quiera las frases de `web/src/conclusions.ts`, `web/src/discoveries.ts` y `web/src/Epilogue.tsx`.
 
-**Siguiente paso:** dejar de usar el usuario raíz de AWS y después el componente 11, los permisos y la aprobación humana.
+**Siguiente paso:** componente 11, permisos y aprobación humana. Está en el paso «Entender»: no hay diseño ni código. Joel tiene que contestar a tres preguntas:
+
+1. Si Faro propone revertir un despliegue, ¿qué tendría que ver la persona antes de aprobarlo?
+2. ¿Dónde se pone el freno, en las instrucciones del agente o en el código? ¿Por qué?
+3. La persona aprueba, pero tarda 20 minutos. ¿Qué puede haber cambiado mientras tanto?
 
 Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido: la descripción enumera los campos y ya no hay llamadas fallidas ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)).
 
@@ -62,8 +66,7 @@ Son propuestas de Claude. Ninguna está aprobada.
 | Decisión | Propuesta |
 |---|---|
 | Modelo de referencia | Opus 5.6 en muy pocas ejecuciones, al final y si queda saldo |
-| Nube | AWS con Terraform |
-| Demo pública | Sesiones grabadas; agente en vivo con acceso y presupuesto limitados |
+| Agente en vivo en la web | Con acceso y presupuesto limitados. Hoy la web solo enseña grabaciones |
 
 ## Componentes
 
@@ -86,4 +89,4 @@ El orden, las fases y el alcance también son una propuesta.
 | 11 | Permisos y aprobación humana del rollback | 3 | Joel | pendiente |
 | 12 | Defensa ante prompt injection | 3 | Joel (validación) y Claude (ataques, tests y conexión) | [cerrado](componentes/12-defensa-ante-prompt-injection.md) |
 | 13 | Web: visor de investigaciones (las aprobaciones, con el componente 11) | 4 | Claude | [cerrado](componentes/13-visor-de-investigaciones.md) |
-| 14 | Infraestructura en AWS y CI/CD | 4 | Claude | en construcción: la de la web |
+| 14 | Infraestructura en AWS y CI/CD | 4 | Claude | la de la web, [publicada](despliegue.md); el resto, pendiente |

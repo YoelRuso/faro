@@ -2,7 +2,7 @@
 
 Agente de guardia (on-call) que investiga incidencias en una tienda de prueba: consulta logs, métricas y despliegues, señala la causa con evidencias y recomienda una acción. No ejecuta nada.
 
-La búsqueda en runbooks, la aprobación humana de acciones y el despliegue en la nube están previstos, pero no empezados.
+También busca en los runbooks y cita el que sigue. Una web, publicada en AWS, reproduce investigaciones grabadas. La aprobación humana de acciones está prevista, pero no empezada.
 
 Es una pieza de portfolio de Joel, independiente de su TFG. Debe demostrar que sabe construir agentes para producción: harness, tools, MCP, RAG, guardarraíles, evals, observabilidad y despliegue.
 
