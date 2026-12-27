@@ -4,7 +4,7 @@
 
 ## Dónde estamos
 
-Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y la comparación posterior con LangGraph ([decisión 0002](decisiones/0002-python-harness-a-mano-y-langgraph.md)). Modelo elegido: Claude Haiku 5.5 ([decisión 0003](decisiones/0003-modelo-claude-haiku-5-5.md)). Componente 1 cerrado: la tienda de prueba, tres fallos, tres incidencias grabadas y sus respuestas. Componente 2 cerrado: el servidor MCP. Componente 3 cerrado: el bucle del agente, que ya ha investigado las tres incidencias con el modelo real. Componente 5 cerrado: las trazas. Componente 6 cerrado: las evals.
+Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y la comparación posterior con LangGraph ([decisión 0002](decisiones/0002-python-harness-a-mano-y-langgraph.md)). Modelo elegido: Claude Haiku 5.5 ([decisión 0003](decisiones/0003-modelo-claude-haiku-5-5.md)). Componente 1 cerrado: la tienda de prueba, tres fallos, tres incidencias grabadas y sus respuestas. Componente 2 cerrado: el servidor MCP. Componente 3 cerrado: el bucle del agente, que ya ha investigado las tres incidencias con el modelo real. Componente 5 cerrado: las trazas. Componente 6 cerrado: las evals. Componente 9 cerrado: las evals ampliadas a diez incidencias.
 
 ## Siguiente paso
 
@@ -29,9 +29,11 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
    - Joel escribe `answers/incident-08.json` a `incident-10.json` y anota su predicción en la decisión 0019: **hecho**, con correcciones y traducción de Claude.
    - Medir al agente sin retocarlo: **hecho**, experimento `ten-incidents`, 42 de 50 según el juez y 11 de 15 en las tres nuevas, lo mismo que predijo Joel en total. `incident-10` acierta 2 de 5.
    - Joel corrige informes a mano para comprobar al juez: **hecho**, nueve informes y 25 de 27 notas iguales. Con sus correcciones son 44 de 50.
-   - Un único intento de mejorar `incident-10`: la causa del informe dice a qué compras afecta ([decisión 0020](decisiones/0020-a-que-afecta-el-fallo.md)). Hecho el cambio; medirlo es el **siguiente paso**. Después, Joel explica el componente y se cierra.
+   - Un único intento de mejorar `incident-10`: la causa del informe dice a qué compras afecta ([decisión 0020](decisiones/0020-a-que-afecta-el-fallo.md)). Medido en `affected-purchases`: empeora, de 42 a 35 de 50 según el juez, e `incident-10` solo pasa de 2 a 3 de 5. Cambio descartado.
 
-Después: componente 7, RAG con los runbooks, paso «Entender».
+**Componente 9 cerrado el 2026-12-27.** El agente acierta 42 de 50 según el juez, 44 con las correcciones de Joel. Punto débil conocido: `incident-10`, 2 de 5.
+
+**Siguiente paso:** componente 7, RAG con los runbooks, paso «Entender».
 
 Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido: la descripción enumera los campos y ya no hay llamadas fallidas ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)).
 
@@ -69,7 +71,7 @@ El orden, las fases y el alcance también son una propuesta.
 | 6 | Evals con los 3 primeros fallos | 1 | Joel, con correcciones de Claude, y Claude | [cerrado](componentes/06-evals.md) |
 | 7 | RAG: ingesta de runbooks | 2 | por decidir | pendiente |
 | 8 | RAG: búsqueda y citas | 2 | Joel | pendiente |
-| 9 | Evals ampliadas (unos 10 escenarios) y comparativas | 2 | Joel (respuestas, con correcciones de Claude, y predicción) y Claude (fallos, grabaciones y adaptación) | en construcción |
+| 9 | Evals ampliadas (unos 10 escenarios) y comparativas | 2 | Joel (respuestas, con correcciones de Claude, y predicción) y Claude (fallos, grabaciones y adaptación) | [cerrado](componentes/09-evals-ampliadas.md) |
 | 10 | Versión en LangGraph y comparación con el harness propio | 2 | por decidir | pendiente |
 | 11 | Permisos y aprobación humana del rollback | 3 | Joel | pendiente |
 | 12 | Defensa ante prompt injection | 3 | Joel | pendiente |
