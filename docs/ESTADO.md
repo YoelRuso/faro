@@ -19,7 +19,7 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 Si se retoma: componente 7, RAG con los runbooks, paso «Entender». El examen actual ya no distingue mejoras, así que harán falta incidencias nuevas (componente 9).
 
-Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Posible arreglo: que la descripción enumere los campos.
+Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido, a falta de medirlo: la descripción enumera ahora los campos ([decisión 0015](decisiones/0015-campos-en-la-descripcion.md)).
 
 La gestión del contexto (4) se deja para cuando los datos digan que hace falta: las investigaciones actuales duran entre 3 y 5 vueltas.
 

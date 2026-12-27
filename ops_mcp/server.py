@@ -18,12 +18,24 @@ from ops_mcp.incident import Incident, Level, Service, in_interval, load_inciden
 
 READ_ONLY = ToolAnnotations(read_only_hint=True)
 
+# The fields depend on the logs, so this description cannot be a docstring.
+FAILURE_RATE_BY = """\
+Count all the purchases and the failed ones for each value of a log field.
+
+Use it to find out what the failed purchases have in common, or whether
+they all fail the same. field must be one of: {fields}.
+Failed means a 5xx error. It returns 20 values at most, highest failure
+rate first.
+Times are UTC in ISO format, like 2026-12-26T17:47:00.
+"""
+
 
 def build_server(incident: Incident) -> MCPServer:
     server = MCPServer("faro-ops")
 
     # The model never sees this code. It only gets the name of each function,
     # its docstring as the description, and its parameters with their types.
+    # failure_rate_by is the exception: its description is built above.
 
     @server.tool(annotations=READ_ONLY)
     def list_deployments() -> list[dict]:
@@ -87,20 +99,16 @@ def build_server(incident: Incident) -> MCPServer:
             incident.logs, service, level, text, request_id, start, end
         )
 
-    @server.tool(annotations=READ_ONLY)
+    fields = ", ".join(failures.available_fields(incident.logs))
+
+    @server.tool(
+        annotations=READ_ONLY, description=FAILURE_RATE_BY.format(fields=fields)
+    )
     def failure_rate_by(
         field: str,
         start: datetime | None = None,
         end: datetime | None = None,
     ) -> dict[str, Any]:
-        """Count all the purchases and the failed ones for each value of a log field.
-
-        Use it to find out what the failed purchases have in common, or whether
-        they all fail the same. field is the name of an extra field seen in the
-        log lines of any service. Failed means a 5xx error. It returns 20 values
-        at most, highest failure rate first.
-        Times are UTC in ISO format, like 2026-12-26T17:47:00.
-        """
         try:
             return failures.failure_rate_by(incident.logs, field, start, end)
         except ValueError as error:

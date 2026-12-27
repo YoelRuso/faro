@@ -11,6 +11,11 @@ OUTCOME = "POST /purchases returned "  # checkout writes it when a purchase ends
 COMMON_FIELDS = {"time", "service", "level", "request_id", "message", "duration_ms"}
 
 
+def available_fields(logs: list[dict]) -> list[str]:
+    """Return the names of the fields that describe a purchase."""
+    return sorted({name for log in logs for name in log} - COMMON_FIELDS)
+
+
 def failure_rate_by(
     logs: list[dict],
     field: str,
@@ -26,9 +31,9 @@ def failure_rate_by(
         {"summary": "Showing 3 of 3 values",
          "values": [{"value": 1, "purchases": 50, "failed": 5, "failure_rate": 0.1}]}
     """
-    available = {name for log in logs for name in log} - COMMON_FIELDS
+    available = available_fields(logs)
     if field not in available:
-        raise ValueError(f"Unknown field {field!r}. Use one of {sorted(available)}")
+        raise ValueError(f"Unknown field {field!r}. Use one of {available}")
 
     value_of = {}  # request_id -> value of the field
     for log in logs:

@@ -65,6 +65,15 @@ def test_rejects_an_unknown_service(server):
     assert call(server, "get_metrics", service="answers").is_error
 
 
+def test_failure_rate_by_lists_its_fields_in_the_description(server):
+    async def run():
+        async with Client(server) as client:
+            return (await client.list_tools()).tools
+
+    [tool] = [t for t in asyncio.run(run()) if t.name == "failure_rate_by"]
+    assert "one of: product_id, quantity." in tool.description
+
+
 def test_failure_rate_by_explains_an_unknown_field(server):
     result = call(server, "failure_rate_by", field="color")
     assert result.is_error
