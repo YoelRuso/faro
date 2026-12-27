@@ -38,3 +38,5 @@ Con unos 10 runbooks de media página (unos 4.000 tokens, estimados), el RAG sob
 
 - Los runbooks dan parte del diagnóstico. Si una incidencia mejora, puede ser por la guía y no porque el agente razone mejor.
 - Los síntomas copian mensajes literales de los logs, como es habitual. Eso favorece la búsqueda por palabras, así que hay que compararla con los embeddings.
+- Los 60 documentos ocupan unas 8.700 palabras, unos 13.000 tokens estimados: la mitad de lo previsto. Dárselos todos al modelo sale barato, así que el RAG puede no compensar. Se medirá.
+- `roll-back-a-service.md` está entre los de otros temas, pero sirve en `incident-01`, `04`, `05` y `08`. Citarlo ahí no debe contar como error.
