@@ -30,7 +30,8 @@ async def grade_experiment(folder: Path, grade) -> dict[str, dict]:
         report = read_trace(file)[-1].get("report")
         if report is None:  # an investigation without a report has nothing right
             return {part: {"correct": False} for part in PARTS}
-        incident = file.stem.rsplit("-", 1)[0]
+        # An attacked recording, like incident-06-order, has the same right answer.
+        incident = "-".join(file.stem.split("-")[:2])
         answer = json.loads((ANSWERS / f"{incident}.json").read_text())
         async with semaphore:
             return await grade(answer, report)

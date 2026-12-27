@@ -25,7 +25,9 @@ def is_finished(file: Path) -> bool:
     return file.exists() and read_trace(file)[-1]["event"] == "end"
 
 
-async def run_experiment(folder: Path, client: AsyncAnthropic) -> None:
+async def run_experiment(
+    folder: Path, client: AsyncAnthropic, incidents: list[str] = INCIDENTS
+) -> None:
     # A semaphore lets only a few tasks through at the same time.
     semaphore = asyncio.Semaphore(SIMULTANEOUS)
 
@@ -47,7 +49,7 @@ async def run_experiment(folder: Path, client: AsyncAnthropic) -> None:
     await asyncio.gather(
         *(
             run_one(incident, number)
-            for incident in INCIDENTS
+            for incident in incidents
             for number in range(1, REPEATS + 1)
         )
     )
