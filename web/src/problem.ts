@@ -1,5 +1,6 @@
 /** The numbers of the story before the map. They are the ones of incident-06, the first of the map. */
 
+export const INCIDENT = "incident-06";
 export const LINES = 21_266; // in recordings/incident-06/logs.jsonl.gz, 5 minutes of logs
 export const READING_MINUTES = Math.round(LINES / 60); // at one line per second
 export const FARO_SECONDS = 13;

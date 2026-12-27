@@ -30,6 +30,8 @@ La primera pantalla enseñaba todo a la vez: consultas, tablas e informe. Joel l
 5. Camina hasta cada sitio que consulta. Las métricas de la traza dicen si va normal, lento o con errores.
 6. Se marca el culpable, con una frase. Para elegir otra sin perder de vista el mapa, hay una tira con las once al pie; en el móvil, dos flechas junto al aviso.
 
+Debajo del mapa, un cierre corto cuenta lo que enseñó construir el agente: en `incident-03`, una instrucción más no sirvió y una herramienta más sí. Lleva las cifras de los experimentos con sus límites, y un test las compara con las notas guardadas.
+
 Joel eligió el titular, los colores del muñeco, que camine por el mapa y que el scroll solo lleve hasta él. Antes se probaron un faro fijo que giraba su luz y una apuesta del visitante sobre el culpable. La apuesta se quitó porque obligaba a parar antes de ver trabajar al agente.
 
 - Los datos originales y el informe completo están en un panel lateral, para quien quiera comprobarlo.

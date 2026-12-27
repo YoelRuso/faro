@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { investigations } from "./investigations";
-import { between, FARO_SECONDS, formatMinutes, getMoment, READING_MINUTES } from "./problem";
+import { between, FARO_SECONDS, formatMinutes, getMoment, INCIDENT, READING_MINUTES } from "./problem";
 
 test("changes the scene while the section passes", () => {
   // 1000 of screen, and 5000 more to scroll: one scene every 1000.
@@ -11,7 +11,7 @@ test("changes the scene while the section passes", () => {
 });
 
 test("the numbers of the texts are the real ones", () => {
-  const first = investigations.find((i) => i.incident === "incident-06")!;
+  const first = investigations.find((i) => i.incident === INCIDENT)!;
   expect(Math.round(first.seconds)).toBe(FARO_SECONDS);
   expect(formatMinutes(READING_MINUTES)).toBe("5 h 54 min");
 });

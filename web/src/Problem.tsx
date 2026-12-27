@@ -1,4 +1,4 @@
-import { Store } from "lucide-react";
+import { ArrowDown, Store } from "lucide-react";
 import { memo, type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useMediaQuery } from "./hooks/useMediaQuery";
@@ -10,7 +10,7 @@ export function Problem({ stage }: { stage: RefObject<HTMLDivElement | null> }) 
   const section = useRef<HTMLElement>(null);
   const { scene, progress } = useMoment(section);
   // The wall grows, covers everything, and goes dark when Faro arrives.
-  const wall = scene < 2 ? 0 : scene === 2 ? 0.1 + progress * 0.6 : 0.7 + (scene === 3 ? progress * 0.3 : 0.3);
+  const wall = scene < 2 ? 0 : scene === 2 ? 0.1 + progress * 0.6 : 0.7 + (scene === 3 ? between(progress, 0, 0.4) * 0.3 : 0.3);
   const wallOpacity = scene === 3 ? 0.5 + progress * 0.35 : scene === 4 ? 0.85 - between(progress, 0.1, 0.45) * 0.78 : 0.5;
 
   return (
@@ -35,16 +35,16 @@ export function Problem({ stage }: { stage: RefObject<HTMLDivElement | null> }) 
         <Scene isOn={scene === 2} note="Cada parte de la tienda apunta todo lo que hace">
           <Words lit={between(progress, 0, 0.45)}>El fallo está escondido entre miles de líneas</Words>
           <Figure final={`${LINES.toLocaleString("es-ES")} líneas`}>
-            {Math.round(LINES * between(progress, 0.05, 0.8)).toLocaleString("es-ES")} líneas
+            {Math.round(LINES * between(progress, 0, 0.4)).toLocaleString("es-ES")} líneas
           </Figure>
         </Scene>
         <Scene isOn={scene === 3} note="Y mientras lees, nadie puede comprar">
           <Words lit={between(progress, 0, 0.45)}>A una línea por segundo, tardarías casi 6 horas</Words>
           <Figure final={formatMinutes(READING_MINUTES)}>
-            {formatMinutes(Math.round(READING_MINUTES * between(progress, 0.05, 0.8)))}
+            {formatMinutes(Math.round(READING_MINUTES * between(progress, 0, 0.4)))}
           </Figure>
         </Scene>
-        <Scene isOn={scene === 4} note="Pasó en nuestra tienda de prueba. Baja y mira la grabación">
+        <Scene isOn={scene === 4} note="Pasó de verdad, en nuestra tienda de prueba">
           <Words lit={between(progress, 0.2, 0.6)}>{`Faro lo encontró en ${FARO_SECONDS} segundos`}</Words>
           {/* Walker draws Faro on this place. */}
           <div ref={stage} className="relative mt-10 size-32 md:size-44">
@@ -59,11 +59,11 @@ export function Problem({ stage }: { stage: RefObject<HTMLDivElement | null> }) 
           href="#mapa"
           className={cn(
             "absolute inset-x-0 bottom-5 mx-auto w-fit rounded-md bg-background px-3 py-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline",
-            // The last scene already goes down to the map.
-            scene === SCENES - 1 && "invisible",
+            scene === SCENES - 1 && "flex items-center gap-1.5 text-base text-foreground",
           )}
         >
-          Saltar al mapa
+          {scene === SCENES - 1 ? "Mira cómo lo hizo" : "Saltar al mapa"}
+          {scene === SCENES - 1 && <ArrowDown className="size-4" />}
         </a>
       </div>
     </section>
@@ -157,10 +157,12 @@ function Figure({ final, children }: { final: string; children: ReactNode }) {
   );
 }
 
-/** Real lines of the logs of incident-06, from just before the first error. */
+/** Real lines of the logs of incident-06, from just before the first error.
+
+    There are as many columns as fit, and enough lines to fill them on a 4K screen. */
 const Wall = memo(function Wall() {
   return (
-    <div className="wall h-full columns-1 gap-8 overflow-clip px-4 text-xs leading-5 md:columns-3">
+    <div className="wall h-full columns-[23rem] gap-8 overflow-clip px-4 text-xs leading-5 [column-fill:auto]">
       {lines.map(({ time, service, level, message }, index) => (
         <p key={index} className={cn("truncate", level === "ERROR" ? "text-destructive" : "text-muted-foreground")}>
           {time} {service} {level} {message}

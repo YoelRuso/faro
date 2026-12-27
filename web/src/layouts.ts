@@ -39,8 +39,8 @@ export const tall: Layout = {
   width: 400,
   height: 500,
   places: {
-    customers: { x: 200, y: 30 },
-    checkout: { x: 200, y: 142 },
+    customers: { x: 160, y: 88 },
+    checkout: { x: 330, y: 88 },
     inventory: { x: 70, y: 234 },
     payments: { x: 330, y: 234 },
     database: { x: 70, y: 344 },
@@ -49,8 +49,8 @@ export const tall: Layout = {
     logs: { x: 200, y: 448 },
     runbooks: { x: 330, y: 448 },
   },
-  phone: { x: 62, y: 74 },
-  sky: { x: 338, y: 48 },
+  phone: { x: 52, y: 74 },
+  sky: { x: 235, y: 24 },
   path: ["checkout", "logs"],
 };
 

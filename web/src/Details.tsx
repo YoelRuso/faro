@@ -22,10 +22,12 @@ export function Details({ investigation, look, tab, onClose }: Props) {
           <SheetDescription>Tal como quedaron guardados, en inglés</SheetDescription>
         </SheetHeader>
         <Tabs defaultValue={tab} className="min-h-0 flex-1 px-4 pb-4">
-          <TabsList>
-            {look && <TabsTrigger value="look">Esta consulta</TabsTrigger>}
-            <TabsTrigger value="report">Informe</TabsTrigger>
-          </TabsList>
+          {look && (
+            <TabsList>
+              <TabsTrigger value="look">Esta consulta</TabsTrigger>
+              <TabsTrigger value="report">Informe</TabsTrigger>
+            </TabsList>
+          )}
           {look && (
             <TabsContent value="look" className="min-h-0 overflow-auto" tabIndex={0} lang="en">
               <LookDetails call={look.call} day={investigation.alert.time.slice(0, 10)} />

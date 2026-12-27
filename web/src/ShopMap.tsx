@@ -53,6 +53,7 @@ export function ShopMap({ brief, isVisible, isAlarm, findings, place, hasArrived
   return (
     // The container type lets Faro measure its steps in widths of the map (cqw).
     <div className="@container-[inline-size] relative w-full" style={{ aspectRatio: `${layout.width} / ${layout.height}` }}>
+      <Shelf layout={layout} isHidden={isAlarm} />
       <Lines layout={layout} failingPercent={brief.failingPercent} isAlarm={isAlarm} />
       <div className="absolute -translate-1/2" style={at(layout.sky)} aria-hidden="true">
         <SunOrMoon sky={brief.sky} />
@@ -118,17 +119,37 @@ function PlaceMark({ place, position, finding, isLit, isCulprit, isDimmed, isHid
       </Tooltip>
       <p
         className={cn(
-          "absolute flex flex-col text-sm leading-tight transition-colors",
-          // On phones Faro stands just below the customers and would hide their name.
-          place === "customers"
-            ? "max-lg:top-1/2 max-lg:left-full max-lg:ml-2 max-lg:-translate-y-1/2 lg:inset-x-1/2 lg:mt-1 lg:w-28 lg:-translate-x-1/2"
-            : "inset-x-1/2 mt-1 w-28 -translate-x-1/2",
+          "absolute inset-x-1/2 mt-1 flex w-28 -translate-x-1/2 flex-col text-sm leading-tight transition-colors",
           isDimmed && "text-foreground/60",
         )}
       >
         {name}
         {finding && <span className={cn("appear text-xs", findingTexts[finding].color)}>{findingTexts[finding].text}</span>}
         {isCulprit && <span className="appear text-xs text-destructive">culpable</span>}
+      </p>
+    </div>
+  );
+}
+
+/** Joins the three places that are not the shop: Faro reads there what happens in it. */
+function Shelf({ layout, isHidden }: { layout: Layout; isHidden: boolean }) {
+  const { changes, runbooks } = layout.places;
+  return (
+    <div
+      className={cn(
+        "absolute h-28 -translate-y-10.5 rounded-3xl border bg-foreground/4 transition-opacity duration-500",
+        isHidden && "opacity-25",
+      )}
+      style={{
+        left: `calc(${(changes.x / layout.width) * 100}% - 3.25rem)`,
+        right: `calc(${100 - (runbooks.x / layout.width) * 100}% - 3.25rem)`,
+        top: `${(changes.y / layout.height) * 100}%`,
+      }}
+    >
+      <p className="absolute top-1/2 right-full mr-3 -translate-y-1/2 text-right text-sm leading-tight text-muted-foreground max-lg:hidden">
+        Dónde
+        <br />
+        consulta
       </p>
     </div>
   );

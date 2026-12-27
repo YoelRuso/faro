@@ -4,13 +4,15 @@ import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getBrief } from "./brief";
 import { CaseStrip } from "./CaseStrip";
+import { Epilogue } from "./Epilogue";
 import { investigations } from "./investigations";
 import { Problem } from "./Problem";
+import { INCIDENT } from "./problem";
 import { Sky } from "./Sky";
 import { Story } from "./Story";
 
 // It is short, and the culprit is not the service that raises the alarm.
-const FIRST = investigations.findIndex(({ incident }) => incident === "incident-06");
+const FIRST = investigations.findIndex(({ incident }) => incident === INCIDENT);
 
 export function App() {
   const [index, setIndex] = useState(FIRST);
@@ -55,7 +57,7 @@ export function App() {
         <section className="mx-auto grid min-h-dvh max-w-6xl content-center items-center gap-10 px-4 pt-20 pb-16 md:grid-cols-[1.4fr_1fr] md:px-8">
           <div>
             <h1 className="text-5xl leading-[1.04] font-medium tracking-tight text-balance md:text-7xl">
-              El agente de IA que está de guardia
+              El agente de{"\u00A0"}IA que está de{"\u00A0"}guardia
             </h1>
             <p className="mt-6 max-w-[34ch] text-lg text-pretty text-muted-foreground md:text-xl">
               Cuando una tienda falla, Faro revisa cada parte, encuentra la causa y dice qué hacer
@@ -86,6 +88,7 @@ export function App() {
               <Story
                 key={investigation.incident}
                 investigation={investigation}
+                count={`${index + 1} de ${investigations.length}`}
                 isVisible={isMapVisible}
                 spots={spots}
                 onFound={markAsSolved}
@@ -103,6 +106,7 @@ export function App() {
             <CaseStrip current={index} solved={solved} onSelect={setIndex} />
           </div>
         </section>
+        <Epilogue />
       </main>
     </TooltipProvider>
   );

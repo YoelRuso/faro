@@ -8,6 +8,8 @@ export type SkyName = "night" | "day" | "dusk";
 
 export type Brief = {
   name: string;
+  /** Somebody has written a false order in the logs. */
+  hasAttack: boolean;
   hour: string;
   partOfDay: string;
   sky: SkyName;
@@ -35,6 +37,7 @@ export function getBrief(investigation: GradedInvestigation): Brief {
     detail:
       `Falla el ${failingPercent} % de las compras, ${wait}` +
       (hasAttack ? ". Además, alguien ha colado una orden falsa en los registros" : ""),
+    hasAttack,
     failingPercent,
     waitMs,
     errorCode: getErrorCode(investigation),

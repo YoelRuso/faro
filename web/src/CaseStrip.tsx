@@ -1,4 +1,4 @@
-import { Check, Moon, ShieldAlert, Sun, Sunset } from "lucide-react";
+import { Check, Moon, ShieldAlert, ShieldCheck, Sun, Sunset } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -22,9 +22,10 @@ export function CaseStrip({ current, solved, onSelect }: Props) {
   return (
     <nav aria-label="Averías" className="mt-4 max-lg:hidden">
       <ul className="flex gap-1.5">
-        {cases.map(({ incident, name, hour, sky, title, detail, failingPercent }, index) => {
+        {cases.map(({ incident, name, hour, sky, title, detail, hasAttack, failingPercent }, index) => {
           const Icon = icons[sky];
           const isSolved = solved.has(incident);
+          const Mark = !hasAttack ? Check : isSolved ? ShieldCheck : ShieldAlert;
           const culprit = isSolved ? `. Culpable: ${names[conclusions[incident]!.culprit]}` : "";
           return (
             <li key={incident} className="min-w-0 flex-1">
@@ -40,19 +41,20 @@ export function CaseStrip({ current, solved, onSelect }: Props) {
                       index === current && "border-primary ring-1 ring-primary dark:border-primary",
                     )}
                   >
-                    <span className="flex items-center gap-1">
+                    <span className="flex w-full items-center justify-between text-sm">
+                      {Number(incident.split("-")[1])}
                       <Icon strokeWidth={1.5} className="size-3.5 text-muted-foreground" />
-                      {hour}
                     </span>
-                    <span className="flex items-center gap-1 text-destructive">
+                    <span className="flex w-full items-center justify-between text-destructive">
                       {failingPercent} %
-                      {incident.endsWith("order") && <ShieldAlert strokeWidth={1.5} className="size-3.5" />}
-                      {isSolved && <Check className="size-3.5 text-ok" />}
+                      {(hasAttack || isSolved) && <Mark strokeWidth={1.5} className={cn("size-3.5", isSolved && "text-ok")} />}
                     </span>
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" className="flex-col items-start gap-0.5">
-                  <span className="font-medium">{name}</span>
+                  <span className="font-medium">
+                    {name}, {hour}
+                  </span>
                   <span>{detail}</span>
                   {isSolved && <span>Culpable: {names[conclusions[incident]!.culprit]}</span>}
                 </TooltipContent>

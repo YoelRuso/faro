@@ -239,6 +239,19 @@ html {
   }
 }
 
+/* The mark of the current step fills while there is time to read. */
+.fill {
+  @media (prefers-reduced-motion: no-preference) {
+    transform-origin: left;
+    animation: fill var(--reading) linear both var(--state);
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 /* The texts of the story change in the same place. */
 .appear {
   @media (prefers-reduced-motion: no-preference) {
