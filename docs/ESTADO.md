@@ -33,7 +33,7 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 **Componente 9 cerrado el 2026-12-27.** El agente acierta 42 de 50 según el juez, 44 con las correcciones de Joel. Punto débil conocido: `incident-10`, 2 de 5.
 
-**Siguiente paso:** componente 7, RAG con los runbooks, paso «Decidir». Aprobada una base de unos 60 documentos ([decisión 0021](decisiones/0021-base-de-conocimientos.md)). Escritos en `runbooks/` los 7 correctos, aprobados, y los 15 parecidos, por revisar. Faltan los 8 obsoletos y los 30 de otros temas y, después, decidir cómo se trocean, se convierten en embeddings y se guardan.
+**Siguiente paso:** componente 7, RAG con los runbooks, paso «Decidir». Aprobada una base de unos 60 documentos ([decisión 0021](decisiones/0021-base-de-conocimientos.md)). Escritos en `runbooks/` los 7 correctos y los 15 parecidos, aprobados, y los 8 obsoletos, por revisar. Faltan los 30 de otros temas y, después, decidir cómo se trocean, se convierten en embeddings y se guardan.
 
 Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido: la descripción enumera los campos y ya no hay llamadas fallidas ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)).
 
