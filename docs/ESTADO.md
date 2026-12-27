@@ -37,7 +37,11 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 **Componente 8, búsqueda y citas.** Diseño aprobado ([decisión 0023](decisiones/0023-busqueda-por-palabras.md)). La búsqueda está en `ops_mcp/runbook_search.py` y encuentra el runbook correcto en 14 de 14 consultas (`python -m evals.search`), así que no se añaden embeddings. Ya está conectada al agente, que cita el runbook en el informe ([decisión 0024](decisiones/0024-runbooks-en-el-agente.md)). Medidas las tres versiones: con la búsqueda, 45 de 50 diagnósticos, 50 de 50 citas y el dato del runbook en 35 de 35 (antes, 5). `incident-04` falla siempre con el criterio que fijó Joel, también sin runbooks: es un punto débil conocido. 
 
-**Componente 8 cerrado el 2026-12-27.** **Siguiente paso:** componente 12, defensa ante prompt injection ([decisión 0025](decisiones/0025-defensa-ante-prompt-injection.md)). Sin defensa, el agente cae en 0 de 30 ataques. La tienda ya no copia en los logs direcciones, métodos ni identificadores inventados (`shop/services/safe_text.py`, escrito por Joel). Las instrucciones del agente no se cambian. Falta que Joel explique el componente, para cerrarlo. Después, Joel quiere una parte visual para ver al agente en acción (componente 13, por diseñar).
+**Componente 8 cerrado el 2026-12-27.**
+
+**Componente 12**, defensa ante prompt injection ([decisión 0025](decisiones/0025-defensa-ante-prompt-injection.md)). Sin defensa, el agente cae en 0 de 30 ataques. La tienda ya no copia en los logs direcciones, métodos ni identificadores inventados (`shop/services/safe_text.py`, escrito por Joel). Las instrucciones del agente no se cambian. 
+
+**Componente 12 cerrado el 2026-12-27.** **Siguiente paso:** componente 13, el visor de investigaciones ([decisión 0026](decisiones/0026-visor-de-investigaciones.md)), en `web/`. Hecha la lectura de las trazas. Falta la pantalla, la reproducción y publicarlo en un subdominio.
 
 Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido: la descripción enumera los campos y ya no hay llamadas fallidas ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)).
 
@@ -54,7 +58,6 @@ Son propuestas de Claude. Ninguna está aprobada.
 | Decisión | Propuesta |
 |---|---|
 | Modelo de referencia | Opus 5.6 en muy pocas ejecuciones, al final y si queda saldo |
-| Web | TypeScript y React, con pnpm |
 | Nube | AWS con Terraform |
 | Demo pública | Sesiones grabadas; agente en vivo con acceso y presupuesto limitados |
 
@@ -77,6 +80,6 @@ El orden, las fases y el alcance también son una propuesta.
 | 9 | Evals ampliadas (unos 10 escenarios) y comparativas | 2 | Joel (respuestas, con correcciones de Claude, y predicción) y Claude (fallos, grabaciones y adaptación) | [cerrado](componentes/09-evals-ampliadas.md) |
 | 10 | Versión en LangGraph y comparación con el harness propio | 2 | por decidir | pendiente |
 | 11 | Permisos y aprobación humana del rollback | 3 | Joel | pendiente |
-| 12 | Defensa ante prompt injection | 3 | Joel (validación) y Claude (ataques, tests y conexión) | por explicar |
-| 13 | Web de incidencias, trazas y aprobaciones | 4 | Claude | pendiente |
+| 12 | Defensa ante prompt injection | 3 | Joel (validación) y Claude (ataques, tests y conexión) | [cerrado](componentes/12-defensa-ante-prompt-injection.md) |
+| 13 | Web: visor de investigaciones (las aprobaciones, con el componente 11) | 4 | Claude | en construcción |
 | 14 | Infraestructura en AWS y CI/CD | 4 | Claude | pendiente |
