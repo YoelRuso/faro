@@ -1,7 +1,7 @@
 # 0016. Cuatro incidencias nuevas
 
 - Fecha: 2026-12-27
-- Estado: aprobada, sin medir
+- Estado: aprobada. Resultados en la [decisión 0017](0017-campos-comparables-y-reconexiones.md)
 
 ## Contexto
 
@@ -34,4 +34,4 @@ Con 15 de 15 aciertos, el examen ya no distingue mejoras. Además, `failure_rate
 - En los totales, los experimentos antiguos solo cuentan tres incidencias. Para comparar hay que mirar cada incidencia, no el total.
 - Las cuatro se grabaron a la vez, cada una en su propia tienda. No se estorbaron: antes del fallo, los tiempos de respuesta son como los de las anteriores y no hay errores.
 - En `incident-04` el límite exacto no se ve en los datos: solo se registran los importes rechazados, y el menor es de 45 €. La respuesta no debe exigir la cifra de 40 €.
-- En `incident-06` solo cuatro líneas de log muestran que la base de datos se cayó. El resto se parece a `incident-01`.
+- En la primera grabación de `incident-06`, solo cuatro líneas de log mostraban que la base de datos se cayó. No bastaban, y se volvió a grabar.

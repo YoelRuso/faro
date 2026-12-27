@@ -1,5 +1,6 @@
 """Inventory: knows which products exist and reserves units."""
 
+import logging
 import os
 import time
 from contextlib import asynccontextmanager
@@ -20,6 +21,20 @@ pool = ConnectionPool(
     max_size=int(os.environ["DB_MAX_CONNECTIONS"]),
     open=False,
 )
+
+
+class ConnectionFailures(logging.Handler):
+    """Copies to our logs each failed attempt of the pool to open a connection.
+
+    The pool retries in the background and only tells it through `logging`.
+    """
+
+    def emit(self, record: logging.LogRecord) -> None:
+        if record.getMessage().startswith("error connecting"):
+            telemetry.log("ERROR", "Could not connect to the database")
+
+
+logging.getLogger("psycopg.pool").addHandler(ConnectionFailures())
 
 
 @asynccontextmanager

@@ -1,0 +1,27 @@
+{
+  "incident-06-1": {
+    "culprit": false,
+    "cause": false,
+    "action": true
+  },
+  "incident-06-2": {
+    "culprit": false,
+    "cause": false,
+    "action": false
+  },
+  "incident-06-3": {
+    "culprit": false,
+    "cause": false,
+    "action": true
+  },
+  "incident-06-4": {
+    "culprit": false,
+    "cause": false,
+    "action": false
+  },
+  "incident-06-5": {
+    "culprit": false,
+    "cause": false,
+    "action": false
+  }
+}

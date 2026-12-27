@@ -1,7 +1,7 @@
 # 0015. Enumerar los campos en la descripción de `failure_rate_by`
 
 - Fecha: 2026-12-27
-- Estado: aprobada, sin medir
+- Estado: aprobada, corregida por la [decisión 0017](0017-campos-comparables-y-reconexiones.md)
 
 ## Contexto
 

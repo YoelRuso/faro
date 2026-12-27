@@ -22,12 +22,12 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 1. Fallos en `lab.py`, grabaciones y evals adaptadas a siete incidencias: **hecho**.
 2. Joel escribe `answers/incident-04.json` a `incident-07.json`: **hecho**, con correcciones, pruebas propuestas y traducción de Claude.
 3. Joel anota su predicción en la decisión 0016, antes de medir: **hecho**.
-4. Medir al agente tal como está, sin retocarlo: pendiente. Hacen falta las claves de Claude y de OpenRouter.
+4. Medir al agente tal como está, sin retocarlo: **hecho**, experimento `seven-incidents`, 25 de 35 según el juez. Tras dos arreglos ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)), `comparable-fields` acierta 28 de 35. Queda `incident-06`, con 0 de 5: hay que decidir si falla el agente o si la respuesta exige algo que no se ve.
 5. Joel corrige informes a mano para comprobar al juez con los fallos nuevos: pendiente.
 
 Después: componente 7, RAG con los runbooks, paso «Entender».
 
-Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido, a falta de medirlo: la descripción enumera ahora los campos ([decisión 0015](decisiones/0015-campos-en-la-descripcion.md)).
+Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido: la descripción enumera los campos y ya no hay llamadas fallidas ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)).
 
 La gestión del contexto (4) se deja para cuando los datos digan que hace falta: las investigaciones actuales duran entre 3 y 5 vueltas.
 

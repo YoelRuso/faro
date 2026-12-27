@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from ops_mcp.failures import failure_rate_by
+from ops_mcp.failures import available_fields, failure_rate_by
 
 
 def purchase(request_id: str, second: int, quantity: int, status: int) -> list[dict]:
@@ -33,6 +33,12 @@ def test_counts_purchases_and_failures_with_the_worst_value_first():
             {"value": 1, "purchases": 2, "failed": 0, "failure_rate": 0.0},
         ],
     }
+
+
+def test_ignores_the_fields_that_only_failed_purchases_have():
+    rejection = {**LOGS[4], "message": "Charge rejected", "amount_cents": -300}
+    assert rejection["request_id"] == "c"  # a purchase that failed
+    assert available_fields([*LOGS, rejection]) == ["quantity"]
 
 
 def test_filters_by_time():

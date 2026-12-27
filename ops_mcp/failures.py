@@ -12,8 +12,19 @@ COMMON_FIELDS = {"time", "service", "level", "request_id", "message", "duration_
 
 
 def available_fields(logs: list[dict]) -> list[str]:
-    """Return the names of the fields that describe a purchase."""
-    return sorted({name for log in logs for name in log} - COMMON_FIELDS)
+    """Return the names of the fields that can be compared.
+
+    A field that is only logged when a purchase fails would always show a 100%
+    failure rate, so it must appear in some purchase that did not fail.
+    """
+    not_failed = {
+        log["request_id"]
+        for log in logs
+        if log["message"].startswith(OUTCOME)
+        and int(log["message"].removeprefix(OUTCOME)) < 500
+    }
+    names = {name for log in logs if log["request_id"] in not_failed for name in log}
+    return sorted(names - COMMON_FIELDS)
 
 
 def failure_rate_by(
