@@ -15,6 +15,7 @@ from threading import Lock, Thread
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 SERVICE = os.environ["SERVICE_NAME"]
 VERSION = os.environ["VERSION"]
@@ -97,7 +98,9 @@ def setup(app: FastAPI, extra_metrics: Callable[[], dict] = dict) -> None:
             return response
         except Exception as error:
             log("ERROR", f"Unexpected error: {error!r}")
-            raise
+            # Raising it again would make uvicorn cut the connection, and another
+            # purchase reusing it at that moment would fail for no real reason.
+            return JSONResponse({"detail": "Internal server error"}, status)
         finally:
             duration = round((time.perf_counter() - start) * 1000)
             with finished_lock:

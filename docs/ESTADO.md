@@ -24,7 +24,10 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 3. Joel anota su predicción en la decisión 0016, antes de medir: **hecho**.
 4. Medir al agente tal como está, sin retocarlo: **hecho**, experimento `seven-incidents`, 25 de 35 según el juez. Tras dos arreglos ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)), `comparable-fields` acierta 28 de 35. Tras describir mejor al culpable ([decisión 0018](decisiones/0018-describir-al-culpable.md)), `culprit-component` acierta 31 de 35, e `incident-06`, 4 de 5.
 5. Joel corrige informes a mano para comprobar al juez con los fallos nuevos: hechos los cinco de `incident-06` en `comparable-fields`. Joel decide no corregir los de `culprit-component` y fija el criterio para el culpable.
-6. Tres incidencias más, hasta diez, como prueba limpia de los arreglos: pendiente.
+6. Tres incidencias más, hasta diez, como prueba limpia de los arreglos ([decisión 0019](decisiones/0019-tres-incidencias-hasta-diez.md)):
+   - Fallos en `lab.py`, grabaciones y evals adaptadas a diez incidencias: **hecho**.
+   - Joel escribe `answers/incident-08.json` a `incident-10.json` y anota su predicción en la decisión 0019: **hecho**, con correcciones y traducción de Claude.
+   - Medir al agente sin retocarlo: **siguiente paso**.
 
 Después: componente 7, RAG con los runbooks, paso «Entender».
 

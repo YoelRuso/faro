@@ -10,7 +10,8 @@ from threads import many_threads
 
 INVENTORY_URL = os.environ["INVENTORY_URL"]
 PAYMENTS_URL = os.environ["PAYMENTS_URL"]
-TIMEOUT = 5  # seconds to wait for each service before giving up
+# Seconds to wait for each service before giving up. The short-timeout fault lowers it.
+TIMEOUT = float(os.environ.get("TIMEOUT_SECONDS", "5"))
 
 # A shared client reuses connections instead of opening one per request.
 http = httpx.Client(timeout=TIMEOUT, limits=httpx.Limits(max_connections=None))
@@ -37,7 +38,7 @@ def call(service: str, url: str, payload: dict) -> httpx.Response:
     try:
         response = http.post(url, json=payload, headers=headers)
     except httpx.TimeoutException as error:
-        raise failure(504, f"{service} did not respond within {TIMEOUT} s") from error
+        raise failure(504, f"{service} did not respond within {TIMEOUT:g} s") from error
     except httpx.HTTPError as error:
         raise failure(502, f"Could not connect to {service}") from error
 

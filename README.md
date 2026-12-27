@@ -44,8 +44,8 @@ flowchart LR
 
 | Pieza | Qué hace |
 |---|---|
-| [`shop/`](shop) | Tienda de prueba con tres servicios, una base de datos y un banco simulado. Se rompe a propósito de siete formas |
-| [`recordings/`](recordings) | Siete incidencias grabadas, con miles de líneas de log cada una. |
+| [`shop/`](shop) | Tienda de prueba con tres servicios, una base de datos y un banco simulado. Se rompe a propósito de diez formas |
+| [`recordings/`](recordings) | Diez incidencias grabadas, con miles de líneas de log cada una. |
 | [`ops_mcp/`](ops_mcp) | Servidor MCP con el que el agente consulta los datos. No puede modificar nada |
 | [`harness/`](harness) | El bucle del agente, sus límites (15 vueltas y 0,05 $) y las trazas |
 | [`evals/`](evals) | Repite las investigaciones, las puntúa y calcula los resultados |
@@ -90,10 +90,10 @@ ant auth login   # o define ANTHROPIC_API_KEY. CLI: https://platform.claude.com/
 El juez usa Jev a través de OpenRouter. Copia `.env.example` a `.env` y añade tu clave.
 
 ```sh
-.venv/bin/python -m evals.experiment prueba        # 35 investigaciones, entre 0,15 y 0,24 $
+.venv/bin/python -m evals.experiment prueba        # 50 investigaciones, entre 0,20 y 0,35 $
 .venv/bin/python -m evals.grade prueba jev         # puntuarlas
 .venv/bin/python -m evals.results prueba           # tabla de resultados
-.venv/bin/python -m evals.grade_by_hand prueba     # corregir 14 a mano
+.venv/bin/python -m evals.grade_by_hand prueba     # corregir 20 a mano
 ```
 
 </details>
@@ -105,19 +105,22 @@ Requiere Docker con Compose.
 
 ```sh
 cd shop
-docker compose up -d --build     # arrancar
-python3 lab.py small-pool        # inventory se queda sin conexiones
-python3 lab.py slow-bank         # el banco va lento, con una pista falsa
-python3 lab.py bad-catalog       # precios negativos
-python3 lab.py amount-limit      # payments rechaza los importes altos
-python3 lab.py wrong-bank-url    # payments no encuentra el banco
-python3 lab.py database-down     # se cae la base de datos
-python3 lab.py bank-down         # el banco devuelve errores
-python3 lab.py repair            # volver a la normalidad
-docker compose down -v           # apagar y borrar los registros
+docker compose up -d --build       # arrancar
+python3 lab.py small-pool          # inventory se queda sin conexiones
+python3 lab.py slow-bank           # el banco va lento, con una pista falsa
+python3 lab.py bad-catalog         # precios negativos
+python3 lab.py amount-limit        # payments rechaza los importes altos
+python3 lab.py wrong-bank-url      # payments no encuentra el banco
+python3 lab.py database-down       # se cae la base de datos
+python3 lab.py bank-down           # el banco devuelve errores
+python3 lab.py short-timeout       # checkout no espera lo suficiente, con una pista falsa
+python3 lab.py read-only-database  # la base de datos rechaza los cambios
+python3 lab.py stuck-stock-count   # un recuento atascado bloquea un producto
+python3 lab.py repair              # volver a la normalidad
+docker compose down -v             # apagar y borrar los registros
 ```
 
-Para grabar otra incidencia, que tarda unos 6 minutos: `python3 record.py small-pool incident-08`.
+Para grabar otra incidencia, que tarda unos 6 minutos: `python3 record.py small-pool incident-11`.
 
 </details>
 

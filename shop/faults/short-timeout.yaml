@@ -1,0 +1,7 @@
+# Fault H: a new checkout version gives up before inventory can answer.
+services:
+  checkout:
+    environment:
+      VERSION: "1.8"
+      DEPLOY_MESSAGE: "Update HTTP client settings"
+      TIMEOUT_SECONDS: "0.1"

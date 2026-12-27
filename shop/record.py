@@ -71,9 +71,8 @@ def run_incident(fault: str, data: Path) -> datetime:
     lab.compose("exec", "-T", "checkout", "sh", "-c", empty_files)
     start = datetime.now(UTC)
 
-    # The slow-bank fault spends its first seconds on the false clue.
-    lead = lab.DECOY_LEAD_SECONDS if fault == "slow-bank" else 0
-    time.sleep(HEALTHY_SECONDS - lead)
+    # Some faults spend their first seconds on a harmless clue.
+    time.sleep(HEALTHY_SECONDS - lab.LEAD_SECONDS.get(fault, 0))
     lab.ACTIONS[fault]()
     time.sleep(BROKEN_SECONDS)
 

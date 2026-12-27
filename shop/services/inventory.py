@@ -12,6 +12,8 @@ from pydantic import BaseModel, Field
 from threads import many_threads
 
 RESERVATION_SECONDS = 0.2  # simulates the work of a real reservation
+# How long a reservation waits for a product that another transaction has locked.
+LOCK_TIMEOUT_MS = 2000
 
 # A pool is a set of open connections shared by all requests.
 # When every connection is busy, the next request waits for a free one.
@@ -19,6 +21,7 @@ pool = ConnectionPool(
     os.environ["DATABASE_URL"],
     min_size=1,
     max_size=int(os.environ["DB_MAX_CONNECTIONS"]),
+    kwargs={"options": f"-c lock_timeout={LOCK_TIMEOUT_MS}"},
     open=False,
 )
 

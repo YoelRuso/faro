@@ -1,4 +1,4 @@
-# False clue for fault B: a new inventory version that changes nothing.
+# False clue for faults B and H: a new inventory version that changes nothing.
 services:
   inventory:
     environment:
