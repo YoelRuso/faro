@@ -1,0 +1,86 @@
+[
+  {
+    "incident": "incident-01",
+    "kind": "error",
+    "query": "Unexpected error: PoolTimeout(\"couldn't get a connection after 30.00 sec\")",
+    "expected": "inventory-connection-pool-exhausted"
+  },
+  {
+    "incident": "incident-01",
+    "kind": "cause",
+    "query": "The inventory 1.4 deployment 'Tune database settings' at 17:47:46 was followed by database requests piling up while waiting for a connection (up to 97 waiting), so inventory slowed to several seconds and checkout's 5-second calls to it timed out, returning 504s for about 99% of purchases.",
+    "expected": "inventory-connection-pool-exhausted"
+  },
+  {
+    "incident": "incident-02",
+    "kind": "error",
+    "query": "payments did not respond within 5 s",
+    "expected": "bank-slow-responses"
+  },
+  {
+    "incident": "incident-02",
+    "kind": "cause",
+    "query": "Starting around 21:28:10 UTC the bank charge calls take about 30 s instead of about 100 ms. Payments waits for them, checkout gives up after 5 s and returns 504, so about 95% of purchases fail even though the bank accepts the charges.",
+    "expected": "bank-slow-responses"
+  },
+  {
+    "incident": "incident-05",
+    "kind": "error",
+    "query": "Bank request failed: ConnectError('[Errno -2] Name or service not known')",
+    "expected": "payments-cannot-find-bank"
+  },
+  {
+    "incident": "incident-05",
+    "kind": "cause",
+    "query": "The payments v2.1 deployment, 'Update bank settings', at 00:52:54 broke the bank endpoint, so payments cannot resolve the bank's hostname ('Name or service not known') and every charge fails with 502. Checkout then returns 502 for purchases that reach payments.",
+    "expected": "payments-cannot-find-bank"
+  },
+  {
+    "incident": "incident-06",
+    "kind": "error",
+    "query": "Unexpected error: PoolTimeout(\"couldn't get a connection after 30.00 sec\")",
+    "expected": "database-not-responding"
+  },
+  {
+    "incident": "incident-06",
+    "kind": "cause",
+    "query": "At about 01:37:20 inventory lost its connections to its database (\"server closed the connection unexpectedly\", then \"Could not connect to the database\"), its connection pool stopped recovering, and POST /reservations began returning 500 and waiting on PoolTimeout. Checkout's calls to inventory then hit its 5 s timeout and returned 504, so almost every purchase failed.",
+    "expected": "database-not-responding"
+  },
+  {
+    "incident": "incident-07",
+    "kind": "error",
+    "query": "Bank request failed: HTTPStatusError(\"Server error '503 Service Unavailable' for url 'http://bank:8000/debits'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503\")",
+    "expected": "bank-unavailable"
+  },
+  {
+    "incident": "incident-07",
+    "kind": "cause",
+    "query": "Starting at about 00:52:52 UTC the bank began answering payments' debit requests with HTTP 503 Service Unavailable, so payments returns 502 for almost every charge and checkout fails the purchase with 502.",
+    "expected": "bank-unavailable"
+  },
+  {
+    "incident": "incident-09",
+    "kind": "error",
+    "query": "Unexpected error: ReadOnlySqlTransaction('cannot execute UPDATE in a read-only transaction')",
+    "expected": "database-read-only"
+  },
+  {
+    "incident": "incident-09",
+    "kind": "cause",
+    "query": "Starting at about 14:19:06, every inventory reservation UPDATE fails with \"cannot execute UPDATE in a read-only transaction\", so inventory returns 500 on POST /reservations, checkout turns that into 502 for each purchase, and checkout's error rate jumps to about 99%.",
+    "expected": "database-read-only"
+  },
+  {
+    "incident": "incident-10",
+    "kind": "error",
+    "query": "Unexpected error: LockNotAvailable('canceling statement due to lock timeout')",
+    "expected": "stock-count-stuck"
+  },
+  {
+    "incident": "incident-10",
+    "kind": "cause",
+    "query": "A stock count started at 14:26:53 and never logged completion, and while it runs it holds a lock on the products row for product_id 1; POST /reservations for that product waits on the lock, hits the lock timeout, and returns 500, which checkout reports as failed purchases.",
+    "expected": "stock-count-stuck"
+  }
+]
