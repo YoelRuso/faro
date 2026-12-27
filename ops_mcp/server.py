@@ -1,6 +1,7 @@
 """The MCP server: publishes the tools the agent can use.
 
     python -m ops_mcp.server incident-01
+    python -m ops_mcp.server incident-01 --no-runbooks   without search_runbooks
 
 Whoever starts the server chooses the incident. The agent cannot change it.
 """
@@ -13,8 +14,9 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from ops_mcp import failures, search, summary
+from ops_mcp import failures, runbook_search, search, summary
 from ops_mcp.incident import Incident, Level, Service, in_interval, load_incident
+from ops_mcp.runbooks import load_runbooks
 
 READ_ONLY = ToolAnnotations(read_only_hint=True)
 
@@ -30,7 +32,7 @@ Times are UTC in ISO format, like 2026-12-26T17:47:00.
 """
 
 
-def build_server(incident: Incident) -> MCPServer:
+def build_server(incident: Incident, with_runbooks: bool = True) -> MCPServer:
     server = MCPServer("faro-ops")
 
     # The model never sees this code. It only gets the name of each function,
@@ -115,10 +117,28 @@ def build_server(incident: Incident) -> MCPServer:
             # MCP hides the other exceptions. This one helps the agent to retry.
             raise ToolError(str(error)) from error
 
+    if with_runbooks:
+        runbooks = load_runbooks()
+
+        @server.tool(annotations=READ_ONLY)
+        def search_runbooks(query: str) -> dict[str, Any]:
+            """Search the runbooks: what the company does in each problem.
+
+            They say what to do, what not to do and who to contact. It returns 3
+            whole documents at most, best match first. It compares words, so the
+            exact text of an error is a good query. A result may be about
+            another problem: compare its symptoms with what you have seen.
+            """
+            found = runbook_search.search_runbooks(runbooks, query)
+            return {
+                "summary": f"{len(found)} runbooks found",
+                "runbooks": [{"name": r.name, "text": r.text} for r in found],
+            }
+
     return server
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["--no-runbooks"]):
         sys.exit(__doc__)
-    build_server(load_incident(sys.argv[1])).run()
+    build_server(load_incident(sys.argv[1]), with_runbooks=len(sys.argv) == 2).run()

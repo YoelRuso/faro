@@ -22,7 +22,7 @@ def with_toolbox(action):
 
 def test_definitions_have_what_the_api_needs():
     tools = with_toolbox(lambda toolbox: toolbox.definitions())
-    assert len(tools) == 5
+    assert len(tools) == 6
     for tool in tools:
         assert tool.keys() == {"name", "description", "input_schema"}
         assert tool["description"]

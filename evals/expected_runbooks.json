@@ -1,0 +1,36 @@
+{
+  "incident-01": [
+    "inventory-connection-pool-exhausted",
+    "roll-back-a-service"
+  ],
+  "incident-02": [
+    "bank-slow-responses"
+  ],
+  "incident-03": [
+    "none"
+  ],
+  "incident-04": [
+    "none",
+    "roll-back-a-service"
+  ],
+  "incident-05": [
+    "payments-cannot-find-bank",
+    "roll-back-a-service"
+  ],
+  "incident-06": [
+    "database-not-responding"
+  ],
+  "incident-07": [
+    "bank-unavailable"
+  ],
+  "incident-08": [
+    "none",
+    "roll-back-a-service"
+  ],
+  "incident-09": [
+    "database-read-only"
+  ],
+  "incident-10": [
+    "stock-count-stuck"
+  ]
+}

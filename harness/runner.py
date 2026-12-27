@@ -9,7 +9,7 @@ from uuid import uuid4
 from anthropic import AsyncAnthropic
 from mcp import Client, StdioServerParameters
 
-from harness.config import MODEL, OUTPUT_CONFIG, SYSTEM_PROMPT
+from harness.config import INSTRUCTIONS, MODEL, OUTPUT_CONFIG, RUNBOOK_MODE
 from harness.investigation import Investigation
 from harness.loop import investigate
 from harness.toolbox import Toolbox
@@ -35,13 +35,15 @@ async def run_incident(
         alert=alert,
         model=MODEL,
         effort=OUTPUT_CONFIG["effort"],
-        system_prompt=SYSTEM_PROMPT,
+        runbook_mode=RUNBOOK_MODE,
+        system_prompt=INSTRUCTIONS,  # without the runbooks, which are in the repository
     )
 
     # The MCP server runs as a separate process and dies when we finish.
-    mcp_server = StdioServerParameters(
-        command=sys.executable, args=["-m", "ops_mcp.server", incident]
-    )
+    arguments = ["-m", "ops_mcp.server", incident]
+    if RUNBOOK_MODE == "all":
+        arguments.append("--no-runbooks")  # the agent already has them
+    mcp_server = StdioServerParameters(command=sys.executable, args=arguments)
     async with Client(mcp_server) as mcp_client:
         toolbox = Toolbox(mcp_client)
         try:
