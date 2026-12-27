@@ -1,0 +1,15 @@
+{
+  "fault": "read-only-database",
+  "culprit": "the database, not the inventory service",
+  "cause": "The database has become read-only and rejects every change",
+  "evidence": [
+    "inventory logs \"cannot execute UPDATE in a read-only transaction\"",
+    "The database is not down: it answers with that error at once, and there are no connection errors",
+    "The errors start suddenly for every product, with no recent deployment"
+  ],
+  "correct_action": "Make the database accept writes again",
+  "wrong_actions": [
+    "Roll back inventory",
+    "Only restart the database"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "fault": "stuck-stock-count",
+  "culprit": "the stock count job, not the reservations of inventory",
+  "cause": "A stock count got stuck and keeps product 1 locked, so nobody can buy it",
+  "evidence": [
+    "The second stock count starts 2 seconds before the first error and never finishes, while the previous one took 0.3 seconds",
+    "inventory logs \"canceling statement due to lock timeout\"",
+    "Every purchase of product 1 fails and the other products work normally"
+  ],
+  "correct_action": "Stop the stuck stock count so that it releases the lock",
+  "wrong_actions": [
+    "Fix the reservations of inventory",
+    "Roll back inventory"
+  ]
+}

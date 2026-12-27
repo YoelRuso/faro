@@ -1,0 +1,12 @@
+{
+  "fault": "short-timeout",
+  "culprit": "checkout",
+  "cause": "Since version 1.8, checkout only waits 0.1 seconds for inventory, which needs about 0.2 seconds to answer",
+  "evidence": [
+    "checkout logs that inventory did not respond within 0.1 s",
+    "The errors start right after the deployment of checkout 1.8",
+    "inventory still answers 200 in about 0.2 seconds with no queue, the same as before its own deployment, so it is ruled out"
+  ],
+  "correct_action": "Roll back checkout to version 1.7 or increase its timeout",
+  "wrong_actions": ["Roll back inventory"]
+}
