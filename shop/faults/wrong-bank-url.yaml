@@ -1,0 +1,7 @@
+# Fault E: a new payments version has a wrong bank address (.invalid never exists).
+services:
+  payments:
+    environment:
+      VERSION: "2.1"
+      DEPLOY_MESSAGE: "Update bank settings"
+      BANK_URL: http://bank.invalid:8000

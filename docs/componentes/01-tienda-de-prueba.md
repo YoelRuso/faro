@@ -13,7 +13,7 @@ Es una tienda falsa que simula los servicios y la base de datos. Evita montar un
 
 Cuando un cliente compra, `checkout` pide a `inventory` que reserve el stock. Si lo hay, `inventory` devuelve el importe y `checkout` se lo envía a `payments`, que cobra a través del banco y devuelve el resultado. Todo queda registrado en logs y métricas, y un `request_id` permite seguir una misma compra por todos los servicios.
 
-`lab.py` provoca tres fallos y `record.py` graba cada incidencia.
+`lab.py` provoca siete fallos y `record.py` graba cada incidencia. Los cuatro últimos se añadieron en el componente 9 ([decisión 0016](../decisiones/0016-cuatro-incidencias-nuevas.md)).
 
 ## Por qué se diseñó así
 
@@ -25,7 +25,7 @@ Cuando un cliente compra, `checkout` pide a `inventory` que reserve el stock. Si
 
 - Si falla el cobro, las unidades reservadas no se devuelven al stock.
 - Si el banco tarda más de 5 segundos, el cliente ve un error pero le acaban cobrando.
-- Solo hay tres incidencias, de una única tienda: acertarlas no demuestra que el agente funcione en cualquier sistema.
+- Solo hay siete incidencias, de una única tienda: acertarlas no demuestra que el agente funcione en cualquier sistema.
 
 ## Preguntas que me harían en una entrevista
 

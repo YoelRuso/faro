@@ -11,6 +11,8 @@ from threads import many_threads
 
 BANK_URL = os.environ["BANK_URL"]
 BANK_TIMEOUT = 60  # seconds
+# No limit unless a deployment sets one. The amount-limit fault does.
+MAX_AMOUNT_CENTS = float(os.environ.get("MAX_AMOUNT_CENTS", "inf"))
 
 http = httpx.Client(timeout=BANK_TIMEOUT, limits=httpx.Limits(max_connections=None))
 
@@ -24,9 +26,9 @@ class Charge(BaseModel):
 
 @app.post("/charges")
 def create_charge(charge: Charge):
-    if charge.amount_cents <= 0:
+    if not 0 < charge.amount_cents <= MAX_AMOUNT_CENTS:
         telemetry.log("WARNING", "Charge rejected: invalid amount", **charge.model_dump())
-        raise HTTPException(400, "Amount must be greater than zero")
+        raise HTTPException(400, "Invalid amount")
 
     start = time.perf_counter()
     try:

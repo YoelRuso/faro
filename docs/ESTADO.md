@@ -10,14 +10,22 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 
 **Fase 1 terminada.** El agente acierta 15 de 15 investigaciones, frente a 10 de 15 al empezar. Se probó a cambiar las instrucciones, que no funcionó, y a añadir la herramienta `failure_rate_by`, que sí ([decisión 0014](decisiones/0014-herramienta-de-tasa-de-fallos.md)).
 
-**Joel decide parar aquí el desarrollo (2026-12-26).** Los componentes 7 a 14 no se han empezado. La presentación en el portfolio está terminada:
+**Joel decidió parar aquí el desarrollo el 2026-12-26.** La presentación en el portfolio está terminada:
 
 1. Rehacer el README: **hecho**.
 2. Página estática que reproduzca `incident-03` con las trazas guardadas: **hecha** y publicada como caso de Faro, en [español](https://joelmorera.dev/proyectos/faro/) y en [inglés](https://joelmorera.dev/en/projects/faro/).
 3. Repasar `CLAUDE.md` y elegir licencia: **hecho**, MIT.
 4. Hacer público el repositorio: **hecho**.
 
-Si se retoma: componente 7, RAG con los runbooks, paso «Entender». El examen actual ya no distingue mejoras, así que harán falta incidencias nuevas (componente 9).
+**Joel retoma el desarrollo (2026-12-27) por el componente 9**, antes que el 7, porque el examen ya no distinguía mejoras. Cuatro incidencias nuevas aprobadas ([decisión 0016](decisiones/0016-cuatro-incidencias-nuevas.md)):
+
+1. Fallos en `lab.py`, grabaciones y evals adaptadas a siete incidencias: **hecho**.
+2. Joel escribe `answers/incident-04.json` a `incident-07.json`: pendiente.
+3. Joel anota su predicción en la decisión 0016, antes de medir: pendiente.
+4. Medir al agente tal como está, sin retocarlo: pendiente. Hacen falta las claves de Claude y de OpenRouter.
+5. Joel corrige informes a mano para comprobar al juez con los fallos nuevos: pendiente.
+
+Después: componente 7, RAG con los runbooks, paso «Entender».
 
 Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido, a falta de medirlo: la descripción enumera ahora los campos ([decisión 0015](decisiones/0015-campos-en-la-descripcion.md)).
 
@@ -55,7 +63,7 @@ El orden, las fases y el alcance también son una propuesta.
 | 6 | Evals con los 3 primeros fallos | 1 | Joel, con correcciones de Claude, y Claude | [cerrado](componentes/06-evals.md) |
 | 7 | RAG: ingesta de runbooks | 2 | por decidir | pendiente |
 | 8 | RAG: búsqueda y citas | 2 | Joel | pendiente |
-| 9 | Evals ampliadas (unos 10 escenarios) y comparativas | 2 | Joel | pendiente |
+| 9 | Evals ampliadas (unos 10 escenarios) y comparativas | 2 | Joel (respuestas y predicción) y Claude (fallos, grabaciones y adaptación) | en construcción |
 | 10 | Versión en LangGraph y comparación con el harness propio | 2 | por decidir | pendiente |
 | 11 | Permisos y aprobación humana del rollback | 3 | Joel | pendiente |
 | 12 | Defensa ante prompt injection | 3 | Joel | pendiente |

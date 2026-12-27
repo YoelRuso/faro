@@ -1,0 +1,7 @@
+# Fault D: a new payments version rejects the charges over 40.00.
+services:
+  payments:
+    environment:
+      VERSION: "2.1"
+      DEPLOY_MESSAGE: "Add fraud checks"
+      MAX_AMOUNT_CENTS: "4000"

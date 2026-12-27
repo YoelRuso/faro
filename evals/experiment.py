@@ -16,7 +16,7 @@ from harness.runner import run_incident
 from harness.trace import Trace, read_trace
 
 EXPERIMENTS = Path(__file__).parent.parent / "experiments"
-INCIDENTS = ["incident-01", "incident-02", "incident-03"]
+INCIDENTS = [f"incident-{number:02}" for number in range(1, 8)]
 REPEATS = 5
 SIMULTANEOUS = 5  # investigations at the same time
 

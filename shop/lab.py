@@ -1,9 +1,13 @@
 """Breaks the shop on purpose and repairs it.
 
-    python3 lab.py small-pool    fault A: inventory runs out of connections
-    python3 lab.py slow-bank     fault B: the bank is slow, plus a false clue
-    python3 lab.py bad-catalog   fault C: some prices are negative
-    python3 lab.py repair        back to normal
+    python3 lab.py small-pool      fault A: inventory runs out of connections
+    python3 lab.py slow-bank       fault B: the bank is slow, plus a false clue
+    python3 lab.py bad-catalog     fault C: some prices are negative
+    python3 lab.py amount-limit    fault D: payments rejects the large amounts
+    python3 lab.py wrong-bank-url  fault E: payments cannot find the bank
+    python3 lab.py database-down   fault F: the database stops suddenly
+    python3 lab.py bank-down       fault G: the bank answers with errors
+    python3 lab.py repair          back to normal
 """
 
 import json
@@ -53,8 +57,27 @@ def bad_catalog() -> None:
     import_catalog(BAD_PRICES)
 
 
+def amount_limit() -> None:
+    deploy("payments", "amount-limit")
+
+
+def wrong_bank_url() -> None:
+    deploy("payments", "wrong-bank-url")
+
+
+def database_down() -> None:
+    # kill, not stop: a clean shutdown would announce itself in the errors.
+    compose("kill", "db")
+
+
+def bank_down() -> None:
+    compose("exec", "-T", "bank", "touch", "/tmp/down")
+
+
 def repair() -> None:
-    compose("exec", "-T", "bank", "rm", "-f", "/tmp/slow")
+    compose("up", "-d", "--wait", "db")
+    compose("exec", "-T", "bank", "rm", "-f", "/tmp/slow", "/tmp/down")
+    deploy("payments")
     deploy("inventory")
     import_catalog(GOOD_PRICES)
 
@@ -63,6 +86,10 @@ ACTIONS = {
     "small-pool": small_pool,
     "slow-bank": slow_bank,
     "bad-catalog": bad_catalog,
+    "amount-limit": amount_limit,
+    "wrong-bank-url": wrong_bank_url,
+    "database-down": database_down,
+    "bank-down": bank_down,
     "repair": repair,
 }
 

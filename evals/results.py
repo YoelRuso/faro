@@ -72,6 +72,8 @@ def main(folder: Path) -> None:
     all_runs = []
     for incident in INCIDENTS:
         runs = load_runs(folder, incident)
+        if not runs:  # the first experiments only have three incidents
+            continue
         print_row(incident, runs)
         all_runs += runs
     print_row("total", all_runs)
