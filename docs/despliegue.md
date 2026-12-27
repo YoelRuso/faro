@@ -2,7 +2,7 @@
 
 La web de `web/` se guarda en un S3 privado y se sirve con CloudFront en `faro.joelmorera.dev`. La infraestructura está en [`infra/`](../infra) y se aplica a mano. La web se publica sola al llegar un cambio a `main`, si pasa las comprobaciones. El porqué está en la [decisión 0027](decisiones/0027-publicar-la-web-en-aws.md).
 
-**Estado:** escrita, sin crear todavía en AWS.
+**Estado:** creada y publicada el 27 de diciembre de 2026. «La primera vez» queda como referencia por si hay que montarla de nuevo.
 
 ## La primera vez
 

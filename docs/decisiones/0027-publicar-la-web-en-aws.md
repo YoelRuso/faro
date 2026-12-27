@@ -1,7 +1,7 @@
 # 0027. Publicar la web en AWS
 
 - Fecha: 2026-12-27
-- Estado: aprobada. Escrita, falta crearla en AWS
+- Estado: aprobada y creada en AWS
 
 ## Contexto
 
