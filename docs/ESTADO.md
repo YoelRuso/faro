@@ -51,6 +51,8 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 2. ¿Dónde se pone el freno, en las instrucciones del agente o en el código? ¿Por qué?
 3. La persona aprueba, pero tarda 20 minutos. ¿Qué puede haber cambiado mientras tanto?
 
+**Idea para después del componente 11, sin diseñar ni aprobar:** desplegar el agente, no solo la web. A Joel le interesa y encajaría en el componente 14. Hoy Faro se lanza a mano y lee grabaciones. En pequeño sería: una alarma simulada entra en una cola, el agente se ejecuta en AWS con permisos de solo lectura y un límite de gasto, y deja el informe en un canal, como Slack. Hay que decidir dónde se ejecuta, de dónde lee los datos y cuánto puede gastar.
+
 Otro problema visto en las trazas: en 3 de las 5 investigaciones de `incident-02`, el agente pidió métricas desde las `20:90`, una hora que no existe. Se recupera, pero gasta una llamada. También pidió a `failure_rate_by` campos que no existen en 8 de las 15 investigaciones de `failure-rate` (9 llamadas). Esto último está corregido: la descripción enumera los campos y ya no hay llamadas fallidas ([decisión 0017](decisiones/0017-campos-comparables-y-reconexiones.md)).
 
 La gestión del contexto (4) se deja para cuando los datos digan que hace falta: las investigaciones actuales duran entre 3 y 5 vueltas.
