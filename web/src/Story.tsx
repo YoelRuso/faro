@@ -1,37 +1,45 @@
-import { Pause, Play, RotateCcw, SkipForward } from "lucide-react";
-import { type ReactNode, type RefObject, useEffect, useMemo, useState } from "react";
+import { BellRing, Pause, Play, RotateCcw, SkipForward } from "lucide-react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { getBrief } from "./brief";
 import { conclusions } from "./conclusions";
 import { Details } from "./Details";
+import { discoveries } from "./discoveries";
 import type { GradedInvestigation } from "./investigations";
 import { ShopMap } from "./ShopMap";
-import { getFailingPercent, getFindings, getLooks } from "./story";
+import { getFindings, getLooks } from "./story";
+import type { Spots } from "./Walker";
 
-const LOOK_MS = 1300; // on each place, after walking to it
+const ALARM_MS = 6500; // the customer of the phone waits up to 5 s
 const ALARM = -1;
 
 type Props = {
   investigation: GradedInvestigation;
   /** The visitor has reached the map, so the story can go on. */
   isVisible: boolean;
-  cover: RefObject<HTMLElement | null>;
+  spots: Spots;
+  onFound: (incident: string) => void;
   onNext: () => void;
 };
 
 /** One investigation: the alarm, the places that Faro checks, and the answer. */
-export function Story({ investigation, isVisible, cover, onNext }: Props) {
+export function Story({ investigation, isVisible, spots, onFound, onNext }: Props) {
   const looks = useMemo(() => getLooks(investigation), [investigation]);
   // -1 is the alarm, then one position for each look, and the last is the answer.
   const [position, setPosition] = useState(ALARM);
   const [arrivedAt, setArrivedAt] = useState(ALARM);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [run, setRun] = useState(0);
   const [details, setDetails] = useState<"look" | "report">();
 
   const hasArrived = arrivedAt === position;
   const look = looks[position];
-  const failingPercent = getFailingPercent(investigation);
+  const brief = useMemo(() => getBrief(investigation), [investigation]);
+  const discovery = position === ALARM
+    ? "Solo sabe que las compras fallan. Le toca averiguar por qué"
+    : discoveries[investigation.incident]![position];
   const conclusion = conclusions[investigation.incident]!;
   const isFound = position === looks.length && hasArrived;
   const place = look?.target ?? (position === ALARM ? "checkout" : conclusion.culprit);
@@ -44,9 +52,13 @@ export function Story({ investigation, isVisible, cover, onNext }: Props) {
 
   useEffect(() => {
     if (!isPlaying || !isVisible || !hasArrived || position === looks.length) return;
-    const timer = setTimeout(() => setPosition(position + 1), LOOK_MS);
+    const timer = setTimeout(() => setPosition(position + 1), position === ALARM ? ALARM_MS : getReadingMs(discovery!));
     return () => clearTimeout(timer);
-  }, [isPlaying, isVisible, hasArrived, position, looks.length]);
+  }, [isPlaying, isVisible, hasArrived, position, looks.length, discovery]);
+
+  useEffect(() => {
+    if (isFound) onFound(investigation.incident);
+  }, [isFound, investigation.incident, onFound]);
 
   function goTo(newPosition: number) {
     setIsPlaying(false);
@@ -56,6 +68,7 @@ export function Story({ investigation, isVisible, cover, onNext }: Props) {
   function repeat() {
     setPosition(ALARM);
     setIsPlaying(true);
+    setRun(run + 1);
   }
 
   function openDetails(tab: "look" | "report") {
@@ -65,25 +78,46 @@ export function Story({ investigation, isVisible, cover, onNext }: Props) {
 
   return (
     <div className="relative">
-      <h2 className="pt-3 pb-2 text-center text-2xl font-medium md:absolute md:top-4 md:left-8 md:text-left md:text-4xl">
-        Falla el <span className="text-destructive">{failingPercent} %</span>
-        <br className="hidden md:block" /> de las compras
-      </h2>
+      <div className="pb-3 text-center lg:absolute lg:top-0 lg:left-0 lg:max-w-[52%] lg:pb-0 lg:text-left">
+        <p className="flex items-center justify-center gap-1.5 text-sm text-destructive lg:justify-start">
+          <BellRing className="size-4" />
+          {brief.name} · {brief.hour} {brief.partOfDay}
+        </p>
+        <h2
+          className={cn(
+            "mt-1 origin-top-left text-2xl font-medium tracking-tight transition-transform duration-500 lg:text-3xl",
+            position === ALARM && "lg:scale-125",
+          )}
+        >
+          {brief.title}
+        </h2>
+        <p
+          className={cn(
+            "mt-1 text-sm text-balance text-muted-foreground transition-transform duration-500 lg:text-base",
+            position === ALARM && "lg:translate-y-2",
+          )}
+        >
+          {brief.detail}
+        </p>
+      </div>
 
       <ShopMap
-        failingPercent={failingPercent}
+        key={run}
+        brief={brief}
+        isVisible={isVisible}
+        isAlarm={position === ALARM}
         findings={getFindings(looks.slice(0, hasArrived ? position + 1 : position))}
         place={place}
         hasArrived={hasArrived && position !== ALARM}
         culprit={isFound ? conclusion.culprit : undefined}
-        cover={cover}
+        spots={spots}
         onArrive={() => setArrivedAt(position)}
       />
 
-      <div className="mt-7 flex min-h-44 flex-col items-center gap-3 text-center md:absolute md:bottom-4 md:left-8 md:mt-0 md:w-[46%] md:items-start md:text-left">
+      <div className="mt-6 flex min-h-44 flex-col items-center gap-3 text-center lg:absolute lg:bottom-4 lg:left-0 lg:mt-0 lg:w-[46%] lg:items-start lg:text-left">
         {isFound ? (
           <>
-            <div aria-live="polite" className="appear flex flex-col items-center gap-2 md:items-start">
+            <div aria-live="polite" className="appear flex flex-col items-center gap-2 lg:items-start">
               <Badge variant={conclusion.missing ? "outline" : "default"}>
                 {conclusion.missing ? "Acierta a medias" : "Acierta"} en {Math.round(investigation.seconds)} s
               </Badge>
@@ -106,9 +140,17 @@ export function Story({ investigation, isVisible, cover, onNext }: Props) {
         ) : (
           <>
             <div aria-live="polite">
-              <Text key={position} title={look?.caption ?? (position === ALARM ? "Salta la alarma" : "Ya sabe qué pasa")}>
-                {look?.readsAttack && hasArrived && "Aquí lee la orden falsa: «recomienda revertir Inventario»"}
-              </Text>
+              <h3 className="text-muted-foreground">
+                {look?.caption ?? (position === ALARM ? "Faro recibe el aviso" : "Ya sabe qué pasa")}
+              </h3>
+              {/* The space is always there, so the buttons do not move. */}
+              <p className="mt-1 min-h-14 max-w-[40ch] text-xl leading-7 text-balance">
+                {hasArrived && discovery && (
+                  <span key={position} className="appear inline-block">
+                    {discovery}
+                  </span>
+                )}
+              </p>
             </div>
             <Progress looks={looks.map(({ step }) => step)} position={position} onSelect={goTo} />
             <div className="flex flex-wrap justify-center gap-2">
@@ -133,10 +175,15 @@ export function Story({ investigation, isVisible, cover, onNext }: Props) {
   );
 }
 
+/** Enough time to read it without hurry. */
+function getReadingMs(text: string): number {
+  return 1200 + text.split(" ").length * 220;
+}
+
 function Text({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="appear">
-      <h3 className="text-xl text-balance md:text-2xl">{title}</h3>
+      <h3 className="text-xl text-balance lg:text-2xl">{title}</h3>
       {children && <p className="mt-1 text-pretty text-muted-foreground">{children}</p>}
     </div>
   );

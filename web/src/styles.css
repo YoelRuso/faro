@@ -122,6 +122,20 @@
     --slow: oklch(0.78 0.14 60);
 }
 
+/* The sky of the day and of the evening is lighter, so the texts on it are too. */
+[data-sky="day"], [data-sky="dusk"] {
+    --muted-foreground: oklch(0.86 0.02 250);
+    --destructive: oklch(0.8 0.12 22);
+    --ok: oklch(0.86 0.12 160);
+    --slow: oklch(0.85 0.12 75);
+}
+
+/* The map and the incidents below it fit in the height of the screen. */
+@utility map-width {
+  width: min(100%, (100dvh - 8rem) * 1.67);
+  max-width: 100rem;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -138,6 +152,8 @@
 }
 
 html {
+  /* Everything is measured in rem, so it grows on big screens. */
+  font-size: clamp(1rem, min(1.55dvh, 1.1vw), 1.5rem);
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
   }
@@ -146,7 +162,7 @@ html {
 /* The light of the lamp on the place that Faro is checking. */
 .glow {
   position: absolute;
-  inset: var(--glow-inset, -64px);
+  inset: var(--glow-inset, -4rem);
   background: radial-gradient(closest-side, oklch(from var(--primary) l c h / 0.35), transparent);
   opacity: 0;
   transition: opacity 300ms;
@@ -155,6 +171,11 @@ html {
 /* The same light, around the lamp of the cover. */
 .glow.opacity-100 {
   opacity: 1;
+}
+
+/* The text of the scene is on the center, so the lines leave it clear. */
+.wall {
+  mask-image: radial-gradient(ellipse 62% 46% at center, transparent 55%, black 100%);
 }
 
 /* Faro. Its drawing uses pixels of the grid, so 1px is one of its squares. */

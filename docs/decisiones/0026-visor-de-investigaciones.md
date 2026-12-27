@@ -24,15 +24,20 @@ Lo escribe Claude y Joel lo revisa por partes.
 La primera pantalla enseñaba todo a la vez: consultas, tablas e informe. Joel la descartó por plana y con demasiado texto: la mayoría no lo leería. Aprobó otra, donde la investigación se cuenta con un mapa:
 
 1. Una portada con el titular «El agente de IA que está de guardia» y el agente, un muñeco de píxeles con los colores de un faro.
-2. Al bajar, el muñeco baja con el visitante hasta el mapa, y la investigación empieza sola.
-3. Camina hasta cada sitio que consulta. Las métricas de la traza dicen si va normal, lento o con errores.
-4. Se marca el culpable, con una frase.
+2. Cinco escenas que cambian al bajar y explican el problema: «Imagina que tienes una tienda online», las compras fallan a la 01:37 y habría que leer 21.266 líneas, casi 6 horas a una por segundo. Faro lo encontró en 13 segundos.
+3. El muñeco baja con el visitante hasta el mapa, y la investigación empieza sola.
+4. Arriba queda fijo el aviso: la avería, la hora, qué notan los clientes y cuántas compras fallan. El móvil de un cliente intenta comprar, espera lo mismo que en la grabación y recibe el error. El cielo es de noche, de tarde o de día según la hora.
+5. Camina hasta cada sitio que consulta. Las métricas de la traza dicen si va normal, lento o con errores.
+6. Se marca el culpable, con una frase. Para elegir otra sin perder de vista el mapa, hay una tira con las once al pie; en el móvil, dos flechas junto al aviso.
 
 Joel eligió el titular, los colores del muñeco, que camine por el mapa y que el scroll solo lleve hasta él. Antes se probaron un faro fijo que giraba su luz y una apuesta del visitante sobre el culpable. La apuesta se quitó porque obligaba a parar antes de ver trabajar al agente.
 
 - Los datos originales y el informe completo están en un panel lateral, para quien quiera comprobarlo.
 - **Las frases finales están escritas a mano** (`web/src/conclusions.ts`), porque los informes son largos y están en inglés. El resto sale de la traza.
-- La reproducción va a un ritmo fijo, de 1,3 segundos por consulta más el paseo, y no al real.
+- Las cinco escenas usan los números y las líneas reales de `incident-06`, la primera que se ve en el mapa. Joel las pidió porque pasar de la portada al mapa dejaba perdido a quien no conoce el proyecto.
+- No se usa React Bits: añadía GSAP, y su licencia no permite redistribuir los componentes, algo que encaja mal con un repositorio público con licencia MIT. El efecto de las palabras que se iluminan está hecho a medida.
+- La reproducción va a un ritmo fijo, pensado para leer cada frase, y no al real.
+- Al lado de cada consulta se lee qué descubre. Las frases de `web/src/discoveries.ts` se escribieron a mano a partir de lo que recibió el agente. Cuentan lo que dicen los datos, no lo que piensa el modelo, porque la traza no lo guarda.
 - Se usa shadcn/ui, por petición de Joel: lo usará en sus prácticas. Copia el código de cada componente en `web/src/components/ui/`. Añade Tailwind, Radix, los iconos de Lucide, la letra Geist y sus utilidades.
 
 ## Alternativas descartadas

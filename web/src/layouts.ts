@@ -9,6 +9,9 @@ export type Layout = {
   width: number;
   height: number;
   places: Record<Place, Point>;
+  /** The phone of a customer, and the sun or the moon. */
+  phone: Point;
+  sky: Point;
   /** Only for walking: it joins the shop with the shelf of documents. */
   path: Link;
 };
@@ -17,8 +20,8 @@ export const wide: Layout = {
   width: 1000,
   height: 600,
   places: {
-    customers: { x: 80, y: 235 },
-    checkout: { x: 340, y: 235 },
+    customers: { x: 175, y: 235 },
+    checkout: { x: 370, y: 235 },
     inventory: { x: 620, y: 130 },
     payments: { x: 620, y: 320 },
     database: { x: 900, y: 130 },
@@ -27,23 +30,27 @@ export const wide: Layout = {
     logs: { x: 760, y: 510 },
     runbooks: { x: 900, y: 510 },
   },
+  phone: { x: 70, y: 235 },
+  sky: { x: 760, y: 32 },
   path: ["checkout", "changes"],
 };
 
 export const tall: Layout = {
   width: 400,
-  height: 548,
+  height: 500,
   places: {
-    customers: { x: 200, y: 32 },
-    checkout: { x: 200, y: 162 },
-    inventory: { x: 70, y: 268 },
-    payments: { x: 330, y: 268 },
-    database: { x: 70, y: 380 },
-    bank: { x: 330, y: 380 },
-    changes: { x: 70, y: 492 },
-    logs: { x: 200, y: 492 },
-    runbooks: { x: 330, y: 492 },
+    customers: { x: 200, y: 30 },
+    checkout: { x: 200, y: 142 },
+    inventory: { x: 70, y: 234 },
+    payments: { x: 330, y: 234 },
+    database: { x: 70, y: 344 },
+    bank: { x: 330, y: 344 },
+    changes: { x: 70, y: 448 },
+    logs: { x: 200, y: 448 },
+    runbooks: { x: 330, y: 448 },
   },
+  phone: { x: 62, y: 74 },
+  sky: { x: 338, y: 48 },
   path: ["checkout", "logs"],
 };
 

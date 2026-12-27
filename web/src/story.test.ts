@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { conclusions } from "./conclusions";
+import { discoveries } from "./discoveries";
 import { investigations } from "./investigations";
 import { getFailingPercent, getFindings, getLooks, suspects } from "./story";
 
@@ -42,5 +43,13 @@ test("every investigation has a conclusion that agrees with its grade", () => {
     expect(verdict.culprit).toBe(true);
     const isRight = Object.values(verdict).every(Boolean);
     expect(conclusions[incident]?.missing === undefined).toBe(isRight);
+  }
+});
+
+test("every look has its discovery, short enough for two lines", () => {
+  for (const investigation of investigations) {
+    const texts = discoveries[investigation.incident]!;
+    expect(texts, investigation.incident).toHaveLength(getLooks(investigation).length);
+    for (const text of texts) expect(text.length, text).toBeLessThanOrEqual(72);
   }
 });

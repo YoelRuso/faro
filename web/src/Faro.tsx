@@ -4,7 +4,7 @@ export type Mood = "waiting" | "walking" | "looking" | "happy";
 export type Gaze = { x: -1 | 0 | 1; y: 0 | 1 };
 
 const LAMP = "var(--primary)";
-const RED = "var(--destructive)";
+const RED = "oklch(0.704 0.191 22.216)"; // always the same, also under the sky of the day
 const WHITE = "oklch(0.95 0.008 250)";
 const IRON = "oklch(0.72 0.02 250)";
 const DARK = "oklch(0.2 0.03 250)";
