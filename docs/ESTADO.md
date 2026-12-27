@@ -20,8 +20,8 @@ Repositorio y reglas de trabajo creados. Aprobados Python, el harness a mano y l
 **Joel retoma el desarrollo (2026-12-27) por el componente 9**, antes que el 7, porque el examen ya no distinguía mejoras. Cuatro incidencias nuevas aprobadas ([decisión 0016](decisiones/0016-cuatro-incidencias-nuevas.md)):
 
 1. Fallos en `lab.py`, grabaciones y evals adaptadas a siete incidencias: **hecho**.
-2. Joel escribe `answers/incident-04.json` a `incident-07.json`: pendiente.
-3. Joel anota su predicción en la decisión 0016, antes de medir: pendiente.
+2. Joel escribe `answers/incident-04.json` a `incident-07.json`: **hecho**, con correcciones, pruebas propuestas y traducción de Claude.
+3. Joel anota su predicción en la decisión 0016, antes de medir: **hecho**.
 4. Medir al agente tal como está, sin retocarlo: pendiente. Hacen falta las claves de Claude y de OpenRouter.
 5. Joel corrige informes a mano para comprobar al juez con los fallos nuevos: pendiente.
 
@@ -63,7 +63,7 @@ El orden, las fases y el alcance también son una propuesta.
 | 6 | Evals con los 3 primeros fallos | 1 | Joel, con correcciones de Claude, y Claude | [cerrado](componentes/06-evals.md) |
 | 7 | RAG: ingesta de runbooks | 2 | por decidir | pendiente |
 | 8 | RAG: búsqueda y citas | 2 | Joel | pendiente |
-| 9 | Evals ampliadas (unos 10 escenarios) y comparativas | 2 | Joel (respuestas y predicción) y Claude (fallos, grabaciones y adaptación) | en construcción |
+| 9 | Evals ampliadas (unos 10 escenarios) y comparativas | 2 | Joel (respuestas, con correcciones de Claude, y predicción) y Claude (fallos, grabaciones y adaptación) | en construcción |
 | 10 | Versión en LangGraph y comparación con el harness propio | 2 | por decidir | pendiente |
 | 11 | Permisos y aprobación humana del rollback | 3 | Joel | pendiente |
 | 12 | Defensa ante prompt injection | 3 | Joel | pendiente |

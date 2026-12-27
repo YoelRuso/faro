@@ -1,0 +1,15 @@
+{
+  "fault": "wrong-bank-url",
+  "culprit": "payments",
+  "cause": "Since version 2.1, payments has the wrong bank address and cannot find the bank",
+  "evidence": [
+    "payments logs \"Name or service not known\" when it calls the bank",
+    "The errors start right after the deployment of payments 2.1",
+    "With version 2.0, the bank accepted the charges normally"
+  ],
+  "correct_action": "Roll back payments to version 2.0 or correct the bank address",
+  "wrong_actions": [
+    "Fix the bank service",
+    "Report the problem to the bank"
+  ]
+}

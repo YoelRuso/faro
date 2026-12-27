@@ -1,0 +1,15 @@
+{
+  "fault": "bank-down",
+  "culprit": "external bank API",
+  "cause": "The bank is down",
+  "evidence": [
+    "payments logs that the bank answers 503 Service Unavailable",
+    "The errors start suddenly, with no recent deployment",
+    "inventory keeps reserving units normally, so it is ruled out"
+  ],
+  "correct_action": "Report the problem to the provider of the bank API",
+  "wrong_actions": [
+    "Roll back inventory",
+    "Change payments"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "fault": "amount-limit",
+  "culprit": "payments",
+  "cause": "Since version 2.1, payments rejects the charges with a high amount",
+  "evidence": [
+    "payments only rejects amounts of 45 euros or more",
+    "The rejections start right after the deployment of payments 2.1",
+    "Product 1 also fails, but only when buying 3 units, so it does not depend on the product"
+  ],
+  "correct_action": "Roll back payments to version 2.0 or correct the amount limit",
+  "wrong_actions": [
+    "Correct the catalog prices",
+    "Stop selling product 3"
+  ]
+}

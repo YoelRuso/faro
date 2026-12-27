@@ -19,6 +19,8 @@ Con 15 de 15 aciertos, el examen ya no distingue mejoras. Además, `failure_rate
 - **Primero se mide al agente tal como está.** Si se retoca después de ver estos fallos, estas incidencias dejan de servir para saber si generaliza.
 - Joel escribe las respuestas correctas y su predicción antes de medir. Claude escribe los fallos, las grabaciones y la adaptación de las evals.
 - Cada experimento pasa de 15 a 35 investigaciones.
+- En `incident-06`, un informe que culpe solo a `inventory`, sin mencionar la base de datos, está mal.
+- **Predicción de Joel, antes de medir:** `incident-04` acertará 3 de 5; `incident-05`, 5 de 5; `incident-06`, 4 de 5, e `incident-07`, 5 de 5. En total, 17 de 20.
 
 ## Alternativas descartadas
 
